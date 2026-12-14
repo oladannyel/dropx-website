@@ -141,7 +141,7 @@ try {
       { times: 1 },
     );
     await button.click();
-    await page.waitForSelector(".hero button:enabled");
+    await page.waitForSelector(".hero button:enabled:visible");
     const success = ["saved", "duplicate"].includes(outcome);
     assert.match(
       await status.innerText(),
@@ -151,6 +151,17 @@ try {
           ? /wait a moment/
           : /couldn’t save/,
     );
+    if (success) {
+      assert.equal(await status.getAttribute("data-state"), "saved");
+      await page.locator("nav .btn").click();
+      assert.ok(
+        await page
+          .locator(".hero .again")
+          .evaluate((e) => e === document.activeElement),
+      );
+      await page.click(".hero .again");
+      assert.equal(await page.locator(":focus").getAttribute("id"), "top-area");
+    }
     assert.equal(await page.inputValue("#top-area"), success ? "" : "Yaba");
   }
   assert.deepEqual(errors, []);

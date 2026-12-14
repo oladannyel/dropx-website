@@ -1031,3 +1031,71 @@ body:has(dialog[open]) {
     font-size: clamp(3rem, 14vw, 3.7rem);
   }
 }
+
+.join .benefit {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.35;
+}
+footer .join .benefit {
+  color: white;
+}
+.join .privacy {
+  font-size: 0.91rem;
+  display: inline-block;
+  padding: 6px 0;
+  text-underline-offset: 3px;
+}
+.join [role="status"][data-state] {
+  position: relative;
+  padding: 18px 16px 18px 66px;
+  background: white;
+  color: var(--n);
+  border-radius: 14px;
+  border: 2px solid var(--n);
+  font-weight: 400;
+  line-height: 1.45;
+  scroll-margin-block: 12px;
+}
+.join [data-state] strong {
+  display: block;
+  font-size: 1.25rem;
+  letter-spacing: -0.035em;
+  margin-bottom: 4px;
+}
+.join [data-state]::before {
+  content: "↗";
+  display: grid;
+  place-items: center;
+  background: var(--o);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  font-weight: 800;
+  position: absolute;
+  left: 16px;
+  top: 16px;
+}
+.join [data-state="saved"]::before {
+  content: "✓";
+}
+.join:has([data-state]) .hint {
+  display: none;
+}
+.join:has([data-state="saved"]) fieldset,
+.join:has([data-state="saved"]) .benefit {
+  display: none;
+}
+.join .again {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  font: inherit;
+  padding: 10px 0;
+  display: block;
+}
+.join .again:hover {
+  background: none;
+}

@@ -1033,6 +1033,74 @@ body:has(dialog[open]) {
     font-size: clamp(3rem, 14vw, 3.7rem);
   }
 }
+
+.join .benefit {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.35;
+}
+footer .join .benefit {
+  color: white;
+}
+.join .privacy {
+  font-size: 0.91rem;
+  display: inline-block;
+  padding: 6px 0;
+  text-underline-offset: 3px;
+}
+.join [role="status"][data-state] {
+  position: relative;
+  padding: 18px 16px 18px 66px;
+  background: white;
+  color: var(--n);
+  border-radius: 14px;
+  border: 2px solid var(--n);
+  font-weight: 400;
+  line-height: 1.45;
+  scroll-margin-block: 12px;
+}
+.join [data-state] strong {
+  display: block;
+  font-size: 1.25rem;
+  letter-spacing: -0.035em;
+  margin-bottom: 4px;
+}
+.join [data-state]::before {
+  content: "↗";
+  display: grid;
+  place-items: center;
+  background: var(--o);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  font-weight: 800;
+  position: absolute;
+  left: 16px;
+  top: 16px;
+}
+.join [data-state="saved"]::before {
+  content: "✓";
+}
+.join:has([data-state]) .hint {
+  display: none;
+}
+.join:has([data-state="saved"]) fieldset,
+.join:has([data-state="saved"]) .benefit {
+  display: none;
+}
+.join .again {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  font: inherit;
+  padding: 10px 0;
+  display: block;
+}
+.join .again:hover {
+  background: none;
+}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="kblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><filter id="ksoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="krFF6B00" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#ffb580"/><stop offset=".42" stop-color="#FF6B00"/><stop offset="1" stop-color="#943e00"/></radialGradient><linearGradient id="kvE35A00" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef9f6b"/><stop offset=".5" stop-color="#E35A00"/><stop offset="1" stop-color="#9a3d00"/></linearGradient><radialGradient id="kr4A4D57" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#a5a6ab"/><stop offset=".42" stop-color="#4A4D57"/><stop offset="1" stop-color="#2b2d32"/></radialGradient><radialGradient id="kr1E2A4A" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#8f95a5"/><stop offset=".42" stop-color="#1E2A4A"/><stop offset="1" stop-color="#11182b"/></radialGradient><radialGradient id="kr33363F" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#999b9f"/><stop offset=".42" stop-color="#33363F"/><stop offset="1" stop-color="#1e1f25"/></radialGradient><radialGradient id="krFFE2A0" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#fff1d0"/><stop offset=".42" stop-color="#FFE2A0"/><stop offset="1" stop-color="#94835d"/></radialGradient><radialGradient id="kc2E3038"><stop offset="0" stop-color="#6d6e74"/><stop offset=".7" stop-color="#2E3038"/><stop offset="1" stop-color="#191a1f"/></radialGradient><radialGradient id="kcC3C8D0"><stop offset="0" stop-color="#d5d9de"/><stop offset=".7" stop-color="#C3C8D0"/><stop offset="1" stop-color="#6b6e72"/></radialGradient><radialGradient id="kc4A4D57"><stop offset="0" stop-color="#808289"/><stop offset=".7" stop-color="#4A4D57"/><stop offset="1" stop-color="#292a30"/></radialGradient><linearGradient id="kvFF6B00" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa96b"/><stop offset=".5" stop-color="#FF6B00"/><stop offset="1" stop-color="#ad4900"/></linearGradient><linearGradient id="kvBFD6EA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dae7f3"/><stop offset=".5" stop-color="#BFD6EA"/><stop offset="1" stop-color="#82929f"/></linearGradient><linearGradient id="kv1E2A4A" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8396"/><stop offset=".5" stop-color="#1E2A4A"/><stop offset="1" stop-color="#141d32"/></linearGradient><radialGradient id="krE02424" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#f09292"/><stop offset=".42" stop-color="#E02424"/><stop offset="1" stop-color="#821515"/></radialGradient><linearGradient id="kvF2F5F9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset=".5" stop-color="#F2F5F9"/><stop offset="1" stop-color="#a5a7a9"/></linearGradient><radialGradient id="kr2A2C33" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#959699"/><stop offset=".42" stop-color="#2A2C33"/><stop offset="1" stop-color="#181a1e"/></radialGradient><radialGradient id="kr1B2236" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#8d919b"/><stop offset=".42" stop-color="#1B2236"/><stop offset="1" stop-color="#10141f"/></radialGradient><linearGradient id="kvCFE3F2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3eff7"/><stop offset=".5" stop-color="#CFE3F2"/><stop offset="1" stop-color="#8d9aa5"/></linearGradient><radialGradient id="krF2D27A" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#f9e9bd"/><stop offset=".42" stop-color="#F2D27A"/><stop offset="1" stop-color="#8c7a47"/></radialGradient><linearGradient id="khFF6B00" x1="0" x2="1"><stop offset="0" stop-color="#ad4900"/><stop offset=".3" stop-color="#ffa666"/><stop offset=".62" stop-color="#FF6B00"/><stop offset="1" stop-color="#994000"/></linearGradient><linearGradient id="khF4F6F9" x1="0" x2="1"><stop offset="0" stop-color="#a6a7a9"/><stop offset=".3" stop-color="#f8fafb"/><stop offset=".62" stop-color="#F4F6F9"/><stop offset="1" stop-color="#929495"/></linearGradient><radialGradient id="krEBD9BF" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#f5ecdf"/><stop offset=".42" stop-color="#EBD9BF"/><stop offset="1" stop-color="#887e6f"/></radialGradient><radialGradient id="krFAFAF7" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#fdfdfb"/><stop offset=".42" stop-color="#FAFAF7"/><stop offset="1" stop-color="#91918f"/></radialGradient><radialGradient id="krFFFFFF" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#FFFFFF"/><stop offset="1" stop-color="#949494"/></radialGradient><radialGradient id="kr7A4019" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#bda08c"/><stop offset=".42" stop-color="#7A4019"/><stop offset="1" stop-color="#47250f"/></radialGradient><radialGradient id="krA8622E" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#d4b197"/><stop offset=".42" stop-color="#A8622E"/><stop offset="1" stop-color="#61391b"/></radialGradient><radialGradient id="kr5F3112" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#af9889"/><stop offset=".42" stop-color="#5F3112"/><stop offset="1" stop-color="#371c0a"/></radialGradient><radialGradient id="krF3E7D8" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#f9f3ec"/><stop offset=".42" stop-color="#F3E7D8"/><stop offset="1" stop-color="#8d867d"/></radialGradient><linearGradient id="kv8A5A33" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bb9f89"/><stop offset=".5" stop-color="#8A5A33"/><stop offset="1" stop-color="#5e3d23"/></linearGradient><radialGradient id="krFFF1D6" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#fff8eb"/><stop offset=".42" stop-color="#FFF1D6"/><stop offset="1" stop-color="#948c7c"/></radialGradient><linearGradient id="khD9360B" x1="0" x2="1"><stop offset="0" stop-color="#942507"/><stop offset=".3" stop-color="#e8866d"/><stop offset=".62" stop-color="#D9360B"/><stop offset="1" stop-color="#822007"/></linearGradient><linearGradient id="kvFFF1E0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7ed"/><stop offset=".5" stop-color="#FFF1E0"/><stop offset="1" stop-color="#ada498"/></linearGradient><radialGradient id="krF59E0B" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#facf85"/><stop offset=".42" stop-color="#F59E0B"/><stop offset="1" stop-color="#8e5c06"/></radialGradient><radialGradient id="kr1F8A3E" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#8fc59f"/><stop offset=".42" stop-color="#1F8A3E"/><stop offset="1" stop-color="#125024"/></radialGradient><linearGradient id="khC98B4E" x1="0" x2="1"><stop offset="0" stop-color="#895f35"/><stop offset=".3" stop-color="#dfb995"/><stop offset=".62" stop-color="#C98B4E"/><stop offset="1" stop-color="#79532f"/></linearGradient><radialGradient id="krE4571B" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#f2ab8d"/><stop offset=".42" stop-color="#E4571B"/><stop offset="1" stop-color="#843210"/></radialGradient><radialGradient id="krFF8A3D" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#ffc59e"/><stop offset=".42" stop-color="#FF8A3D"/><stop offset="1" stop-color="#945023"/></radialGradient><radialGradient id="kr4CAF50" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#a6d7a8"/><stop offset=".42" stop-color="#4CAF50"/><stop offset="1" stop-color="#2c662e"/></radialGradient><radialGradient id="krF4B63A" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#fadb9d"/><stop offset=".42" stop-color="#F4B63A"/><stop offset="1" stop-color="#8e6a22"/></radialGradient><radialGradient id="krA8561A" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#d4ab8d"/><stop offset=".42" stop-color="#A8561A"/><stop offset="1" stop-color="#61320f"/></radialGradient><radialGradient id="kpFFFFFF"><stop offset="0" stop-color="#fff"/><stop offset=".82" stop-color="#F3F6F9"/><stop offset="1" stop-color="#C6CFDA"/></radialGradient><radialGradient id="kr4D7C0F" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#a6be87"/><stop offset=".42" stop-color="#4D7C0F"/><stop offset="1" stop-color="#2d4809"/></radialGradient><radialGradient id="krC81E1E" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#e48f8f"/><stop offset=".42" stop-color="#C81E1E"/><stop offset="1" stop-color="#741111"/></radialGradient><radialGradient id="kr6B2A0E" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#b59587"/><stop offset=".42" stop-color="#6B2A0E"/><stop offset="1" stop-color="#3e1808"/></radialGradient><radialGradient id="kr6B5544" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#b5aaa2"/><stop offset=".42" stop-color="#6B5544"/><stop offset="1" stop-color="#3e3127"/></radialGradient><radialGradient id="kr8A3A10" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#c59d88"/><stop offset=".42" stop-color="#8A3A10"/><stop offset="1" stop-color="#502209"/></radialGradient><radialGradient id="krE0A526" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#f0d293"/><stop offset=".42" stop-color="#E0A526"/><stop offset="1" stop-color="#826016"/></radialGradient><radialGradient id="krF7D774" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#fbebba"/><stop offset=".42" stop-color="#F7D774"/><stop offset="1" stop-color="#8f7d43"/></radialGradient><radialGradient id="kr2F6B1E" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#97b58f"/><stop offset=".42" stop-color="#2F6B1E"/><stop offset="1" stop-color="#1b3e11"/></radialGradient><radialGradient id="krFBF6EA" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#fdfbf5"/><stop offset=".42" stop-color="#FBF6EA"/><stop offset="1" stop-color="#928f88"/></radialGradient></defs></svg><a class="skip" href="#main">Skip to content</a>
 
 <header><a class="logo" href="#main" aria-label="DropX home"><svg class="mark" viewBox="0 0 112 112" aria-hidden="true"><path fill="#FF6B00" d="M10 47.5 36 41v6zM4 61.5 36 55v6zM12 75.5 36 69v6z"/><path fill="#FF9A4D" d="M64 14l36 20-36 20-36-20z"/><path fill="#FF6B00" d="M64 54l36-20v44L64 98z"/><path fill="#020B1C" d="M28 34l36 20v44L28 78z"/><path fill="#020B1C" d="M68.32 69.2 82 61.6v-8.8l13.68 5.6L82 79.2v-8.8l-13.68 7.6z"/></svg><span class="word">Drop<span>X</span></span></a><nav aria-label="Main">
@@ -1041,9 +1109,10 @@ body:has(dialog[open]) {
 <a class="btn" href="#top-area">Join the waitlist</a></nav></header>
 
 <main id="main"><div class="hero"><p class="status">Coming soon to Lagos</p><h1>Chop well. Pay <span class="ring">less.<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M150 10C98-2 18 8 8 50c-8 38 62 50 122 44 54-6 78-30 64-58C184 16 148 6 104 12"/></svg></span></h1><div class="sub"><p>Meals and everyday staples from Lagos kitchens and stores, delivered to your gate.</p><form class="join" aria-label="Join the waitlist" data-source="top" data-kind="customer" data-address="hello@dropx.africa" method="post" novalidate>
- <fieldset disabled><label for="top-area">Lagos area<input id="top-area" name="area" aria-describedby="top-area-error" required list="areas" maxlength="80" autocomplete="address-level2" placeholder="e.g. Yaba"><small id="top-area-error"></small></label><label for="top-email">Email address<input id="top-email" name="email" aria-describedby="top-email-error" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><small id="top-email-error"></small></label><button type="submit">Join the waitlist</button></fieldset>
+ <p class="benefit">Get an email when DropX reaches your area.</p><fieldset disabled><label for="top-area">Lagos area<input id="top-area" name="area" aria-describedby="top-area-error" required list="areas" maxlength="80" autocomplete="address-level2" placeholder="e.g. Yaba"><small id="top-area-error"></small></label><label for="top-email">Email address<input id="top-email" name="email" aria-describedby="top-email-error" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><small id="top-email-error"></small></label><button type="submit">Join the waitlist</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to request launch updates.</p>
- <p role="status" aria-live="polite"></p>
+ <p role="status" aria-live="polite" tabindex="-1"></p>
+ <a class="privacy" href="privacy.html">How we use your details</a>
  <noscript>Email <a href="mailto:hello@dropx.africa">hello@dropx.africa</a> to reach us.</noscript></form></div><div class="scene"><img src="images/hero.jpg" width="1600" height="893" alt="A DropX rider pulls up at a compound gate on a Lagos street" fetchpriority="high"></div></div>
 
 <section class="b" id="staples"><div class="two"><h2>Stock up for less.</h2><p>From garri to palm oil, here’s a taste of what’s coming.</p></div><div class="stall"><svg class="awning" viewBox="0 0 1280 84" preserveAspectRatio="none" aria-hidden="true"><rect width="1280" height="84" fill="#fff"/><rect x="0" width="64" height="84" fill="#1D4ED8"/><rect x="128" width="64" height="84" fill="#1D4ED8"/><rect x="256" width="64" height="84" fill="#1D4ED8"/><rect x="384" width="64" height="84" fill="#1D4ED8"/><rect x="512" width="64" height="84" fill="#1D4ED8"/><rect x="640" width="64" height="84" fill="#1D4ED8"/><rect x="768" width="64" height="84" fill="#1D4ED8"/><rect x="896" width="64" height="84" fill="#1D4ED8"/><rect x="1024" width="64" height="84" fill="#1D4ED8"/><rect x="1152" width="64" height="84" fill="#1D4ED8"/></svg><ul><li><img loading="lazy" src="images/staple-garri.jpg" width="640" height="640" alt="A basin of garri" decoding="async"><div><b>Garri</b><span>For eba or soaking</span></div></li><li><img loading="lazy" src="images/staple-rice.jpg" width="640" height="640" alt="A sack of rice" decoding="async"><div><b>Rice</b><span>For Sunday and every day</span></div></li><li><img loading="lazy" src="images/staple-beans.jpg" width="640" height="640" alt="A basin of honey beans" decoding="async"><div><b>Beans</b><span>For moi moi, akara and ewa</span></div></li><li><img loading="lazy" src="images/staple-yam.jpg" width="640" height="640" alt="Tubers of yam" decoding="async"><div><b>Yam</b><span>To boil, fry or pound</span></div></li><li><img loading="lazy" src="images/staple-palm-oil.jpg" width="640" height="640" alt="A bottle of palm oil" decoding="async"><div><b>Palm oil</b><span>For stew that tastes right</span></div></li><li><img loading="lazy" src="images/staple-tomato-pepper.jpg" width="640" height="640" alt="A basket of tomatoes and peppers" decoding="async"><div><b>Tomato and pepper</b><span>For the base of everything</span></div></li></ul></div></section>
@@ -1062,9 +1131,10 @@ body:has(dialog[open]) {
 <details><summary>Do you deliver for businesses?</summary><p>We’re planning business deliveries. <button class="text-link" type="button" data-open="business">Contact our team</button> or email <a href="mailto:business@dropx.africa">business@dropx.africa</a>.</p></details>
 </div></div></section></main>
 <footer id="launch"><div class="end"><h2>Get launch <span class="ring">updates.<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M150 10C98-2 18 8 8 50c-8 38 62 50 122 44 54-6 78-30 64-58C184 16 148 6 104 12"/></svg></span></h2><form class="join" aria-label="Join the waitlist" data-source="bottom" data-kind="customer" data-address="hello@dropx.africa" method="post" novalidate>
- <fieldset disabled><label for="bottom-area">Lagos area<input id="bottom-area" name="area" aria-describedby="bottom-area-error" required list="areas" maxlength="80" autocomplete="address-level2" placeholder="e.g. Yaba"><small id="bottom-area-error"></small></label><label for="bottom-email">Email address<input id="bottom-email" name="email" aria-describedby="bottom-email-error" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><small id="bottom-email-error"></small></label><button type="submit">Join the waitlist</button></fieldset>
+ <p class="benefit">Get an email when DropX reaches your area.</p><fieldset disabled><label for="bottom-area">Lagos area<input id="bottom-area" name="area" aria-describedby="bottom-area-error" required list="areas" maxlength="80" autocomplete="address-level2" placeholder="e.g. Yaba"><small id="bottom-area-error"></small></label><label for="bottom-email">Email address<input id="bottom-email" name="email" aria-describedby="bottom-email-error" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><small id="bottom-email-error"></small></label><button type="submit">Join the waitlist</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to request launch updates.</p>
- <p role="status" aria-live="polite"></p>
+ <p role="status" aria-live="polite" tabindex="-1"></p>
+ <a class="privacy" href="privacy.html">How we use your details</a>
  <noscript>Email <a href="mailto:hello@dropx.africa">hello@dropx.africa</a> to reach us.</noscript></form></div><div class="base"><a class="logo" href="#main" aria-label="Back to top"><svg class="mark" viewBox="0 0 112 112" aria-hidden="true"><path fill="#FF6B00" d="M10 47.5 36 41v6zM4 61.5 36 55v6zM12 75.5 36 69v6z"/><path fill="#FF9A4D" d="M64 14l36 20-36 20-36-20z"/><path fill="#FF6B00" d="M64 54l36-20v44L64 98z"/><path fill="#2A3A5C" d="M28 34l36 20v44L28 78z"/><path fill="#020B1C" d="M68.32 69.2 82 61.6v-8.8l13.68 5.6L82 79.2v-8.8l-13.68 7.6z"/></svg><span class="word">Drop<span>X</span></span></a><a href="#sell">Sell</a><a href="#ride">Ride</a><a href="#faq">FAQs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a><span>Lagos, Nigeria</span><a href="mailto:hello@dropx.africa">hello@dropx.africa</a><span>© 2026 DropX</span></div></footer>
 
 <datalist id="areas"><option value="Agege"></option><option value="Ajah"></option><option value="Apapa"></option><option value="Gbagada"></option><option value="Ikeja"></option><option value="Ikorodu"></option><option value="Ikoyi"></option><option value="Ilupeju"></option><option value="Isolo"></option><option value="Lekki"></option><option value="Magodo"></option><option value="Maryland"></option><option value="Mushin"></option><option value="Ogudu"></option><option value="Ojota"></option><option value="Oshodi"></option><option value="Surulere"></option><option value="Victoria Island"></option><option value="Yaba"></option><option value="Other"></option></datalist><dialog id="merchant" aria-labelledby="merchant-title">
@@ -1072,19 +1142,22 @@ body:has(dialog[open]) {
 <h2 id="merchant-title">Become a partner</h2><form class="join" aria-label="Become a partner" data-source="merchant" data-kind="merchant" data-address="hello@dropx.africa" method="post" novalidate>
  <fieldset disabled><label for="merchant-company">Business name<input id="merchant-company" name="company" aria-describedby="merchant-company-error" required autocomplete="organization" maxlength="100"><small id="merchant-company-error"></small></label><label for="merchant-category">Business type<select id="merchant-category" name="category" aria-describedby="merchant-category-error" required><option value="">Choose one</option><option>Restaurant</option><option>Grocery store</option><option>Supermarket</option><option>Other</option></select><small id="merchant-category-error"></small></label><label for="merchant-area">Lagos area<input id="merchant-area" name="area" aria-describedby="merchant-area-error" required list="areas" maxlength="80" autocomplete="address-level2" placeholder="e.g. Yaba"><small id="merchant-area-error"></small></label><label for="merchant-name">Full name<input id="merchant-name" name="name" aria-describedby="merchant-name-error" required autocomplete="name" maxlength="80"><small id="merchant-name-error"></small></label><label for="merchant-phone">Phone number<input id="merchant-phone" name="phone" aria-describedby="merchant-phone-error" required type="tel" autocomplete="tel" maxlength="22"><small id="merchant-phone-error"></small></label><label for="merchant-email">Email address<input id="merchant-email" name="email" aria-describedby="merchant-email-error" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><small id="merchant-email-error"></small></label><button type="submit">Become a partner</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to contact us.</p>
- <p role="status" aria-live="polite"></p>
+ <p role="status" aria-live="polite" tabindex="-1"></p>
+ 
  <noscript>Email <a href="mailto:hello@dropx.africa">hello@dropx.africa</a> to reach us.</noscript></form></dialog><dialog id="rider" aria-labelledby="rider-title">
 <button type="button" class="close" aria-label="Close">×</button>
 <h2 id="rider-title">Register to ride</h2><form class="join" aria-label="Register to ride" data-source="rider" data-kind="rider" data-address="hello@dropx.africa" method="post" novalidate>
  <fieldset disabled><label for="rider-name">Full name<input id="rider-name" name="name" aria-describedby="rider-name-error" required autocomplete="name" maxlength="80"><small id="rider-name-error"></small></label><label for="rider-phone">Phone number<input id="rider-phone" name="phone" aria-describedby="rider-phone-error" required type="tel" autocomplete="tel" maxlength="22"><small id="rider-phone-error"></small></label><label for="rider-area">Lagos area<input id="rider-area" name="area" aria-describedby="rider-area-error" required list="areas" maxlength="80" autocomplete="address-level2" placeholder="e.g. Yaba"><small id="rider-area-error"></small></label><label for="rider-vehicle">Vehicle<select id="rider-vehicle" name="vehicle" aria-describedby="rider-vehicle-error" required><option value="">Choose one</option><option>Motorcycle</option><option>Car</option><option>Van</option></select><small id="rider-vehicle-error"></small></label><label for="rider-ownership">Do you own it?<select id="rider-ownership" name="ownership" aria-describedby="rider-ownership-error" required><option value="">Choose one</option><option>Yes</option><option>No</option></select><small id="rider-ownership-error"></small></label><button type="submit">Register to ride</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to contact us.</p>
- <p role="status" aria-live="polite"></p>
+ <p role="status" aria-live="polite" tabindex="-1"></p>
+ 
  <noscript>Email <a href="mailto:hello@dropx.africa">hello@dropx.africa</a> to reach us.</noscript></form></dialog><dialog id="business" aria-labelledby="business-title">
 <button type="button" class="close" aria-label="Close">×</button>
 <h2 id="business-title">Contact our team</h2><form class="join" aria-label="Contact our team" data-source="business" data-kind="business" data-address="business@dropx.africa" method="post" novalidate>
  <fieldset disabled><label for="business-company">Business name<input id="business-company" name="company" aria-describedby="business-company-error" required autocomplete="organization" maxlength="100"><small id="business-company-error"></small></label><label for="business-name">Full name<input id="business-name" name="name" aria-describedby="business-name-error" required autocomplete="name" maxlength="80"><small id="business-name-error"></small></label><label for="business-email">Email address<input id="business-email" name="email" aria-describedby="business-email-error" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><small id="business-email-error"></small></label><label for="business-needs">Delivery needs<input id="business-needs" name="needs" aria-describedby="business-needs-error" required maxlength="250" placeholder="What do you need to send?"><small id="business-needs-error"></small></label><button type="submit">Contact our team</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to contact us.</p>
- <p role="status" aria-live="polite"></p>
+ <p role="status" aria-live="polite" tabindex="-1"></p>
+ 
  <noscript>Email <a href="mailto:business@dropx.africa">business@dropx.africa</a> to reach us.</noscript></form></dialog>
 <script>﻿const toggle = document.getElementById("menu");
 const links = document.getElementById("links");
@@ -1119,7 +1192,16 @@ if (toggle && links) {
   });
   matchMedia("(max-width: 860px)").addEventListener("change", closeMenu);
 }
-document.querySelector("nav .btn")?.addEventListener("click", () => {
+document.querySelector("nav .btn")?.addEventListener("click", (event) => {
+  if (document.querySelector(".hero .again")) {
+    event.preventDefault();
+    const again = document.querySelector(".hero .again");
+    if (again instanceof HTMLElement) again.focus();
+    document
+      .querySelector(".hero [role=status]")
+      ?.scrollIntoView({ block: "center" });
+    return;
+  }
   document.getElementById("top-area")?.focus({ preventScroll: true });
 });
 document.querySelectorAll("[data-open]").forEach((trigger) => {
@@ -1159,15 +1241,57 @@ function problem(input) {
 document.querySelectorAll("form[data-kind]").forEach((form) => {
   if (!(form instanceof HTMLFormElement)) return;
   const group = form.querySelector("fieldset");
-  const status = form.querySelector("[role=status]");
+  const status = form.querySelector("p[role=status]");
   const submit = form.querySelector("button");
-  if (!group || !status || !submit) return;
+  if (!group || !(status instanceof HTMLElement) || !submit) return;
   const title = submit.textContent;
   const inputs = Array.from(form.querySelectorAll("input,select")).filter(
     (input) =>
       input instanceof HTMLInputElement || input instanceof HTMLSelectElement,
   );
   let requestId = "";
+  function clearResult() {
+    if (status instanceof HTMLElement) {
+      status.parentElement?.querySelector(".again")?.remove();
+      status.replaceChildren();
+      delete status.dataset.state;
+    }
+  }
+  function showResult(saved = false) {
+    if (!(form instanceof HTMLFormElement)) return;
+    if (!(status instanceof HTMLElement)) return;
+    const local = form.dataset.local === "true";
+    const heading = document.createElement("strong");
+    heading.textContent = saved
+      ? local
+        ? "Saved locally"
+        : "Thanks! You’re on the list."
+      : "One last step";
+    const message = document.createElement("span");
+    message.textContent = saved
+      ? local
+        ? "Local test complete. No email sent."
+        : "We’ll email you when we launch in your area."
+      : "Send the draft to request updates. If it didn’t open, email " +
+        form.dataset.address +
+        ".";
+    status.dataset.state = saved ? "saved" : "draft";
+    status.replaceChildren(heading, message);
+    if (saved) {
+      const again = document.createElement("button");
+      again.type = "button";
+      again.className = "again";
+      again.textContent = "Use another email";
+      again.addEventListener("click", () => {
+        clearResult();
+        const area = form.querySelector("input[name=area]");
+        if (area instanceof HTMLInputElement) area.focus();
+      });
+      status.after(again);
+    }
+    status.focus({ preventScroll: true });
+    status.scrollIntoView({ block: "nearest" });
+  }
   group.disabled = false;
   for (const input of inputs) {
     input.addEventListener("input", () => {
@@ -1184,14 +1308,14 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
       input.removeAttribute("aria-invalid");
       const error = document.getElementById(input.id + "-error");
       if (error) error.textContent = "";
-      status.textContent = "";
+      clearResult();
     });
   }
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (group.disabled) return;
     let invalid;
-    status.textContent = "";
+    clearResult();
     for (const input of inputs) {
       const message = problem(input);
       const error = document.getElementById(input.id + "-error");
@@ -1214,10 +1338,12 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
             input.value.trim(),
         )
         .join("\n");
-      status.textContent =
-        "Send the draft to finish. If it didn’t open, email " +
-        form.dataset.address +
-        ".";
+      if (form.dataset.kind === "customer") showResult();
+      else
+        status.textContent =
+          "Send the draft to finish. If it didn’t open, email " +
+          form.dataset.address +
+          ".";
       location.href =
         "mailto:" +
         form.dataset.address +
@@ -1258,11 +1384,11 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
         throw new Error("Unconfirmed");
       requestId = "";
       form.reset();
-      status.textContent =
-        form.dataset.local === "true"
-          ? "Thanks! Local test complete. No email sent."
-          : form.dataset.kind === "customer"
-            ? "Thanks! We’ll email you when we launch in your area."
+      if (form.dataset.kind === "customer") showResult(true);
+      else
+        status.textContent =
+          form.dataset.local === "true"
+            ? "Thanks! Local test complete. No email sent."
             : "Thanks! We’ve received your details.";
     } catch {
       status.textContent = "We couldn’t save your details. Try again.";
