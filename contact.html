@@ -1254,17 +1254,23 @@ footer .join .benefit {
   border: 2px solid var(--n);
   box-shadow: 0 6px var(--n);
 }
-.contact-email {
+.contact-details {
   display: grid;
-  grid-template-columns: minmax(0, 0.65fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: clamp(20px, 3vw, 48px);
   max-width: calc(1320px + 2 * var(--pad));
   margin-inline: auto;
   padding: clamp(36px, 5vw, 72px) var(--pad);
 }
-.contact-email h2 {
-  font-size: clamp(2rem, 4vw, 3.75rem);
+.contact-details h2 {
+  font-size: clamp(1.75rem, 3.3vw, 2.85rem);
   text-wrap: initial;
+  margin-bottom: 16px;
+}
+.contact-emails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px clamp(16px, 2.5vw, 36px);
 }
 .contact-email-method {
   border-top: 1px solid var(--line);
@@ -1287,13 +1293,36 @@ footer .join .benefit {
 .contact-email-method a:hover {
   text-decoration-thickness: 2px;
 }
+.contact-office {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(20px, 3vw, 48px);
+}
+.contact-office address {
+  font-style: normal;
+  line-height: 1.55;
+}
+.contact-office p {
+  color: var(--ink2);
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
 @media (max-width: 760px) {
   .contact-hero-inner,
-  .contact-email {
+  .contact-details {
     grid-template-columns: minmax(0, 1fr);
   }
   .contact-image {
     aspect-ratio: 16 / 9;
+  }
+  .contact-office {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 20px 0 0;
+  }
+}
+@media (max-width: 540px) {
+  .contact-emails {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 360px) {
@@ -1326,19 +1355,33 @@ footer .join .benefit {
       <img class="contact-image" src="images/rider.jpg" alt="" width="1200" height="800">
     </div>
   </section>
-  <section class="contact-email" aria-labelledby="contact-email-title">
-    <h2 id="contact-email-title">Email us</h2>
-    <div class="contact-email-method">
-      <h3>General enquiries</h3>
-      <p>Launch updates, merchant enquiries and riding with DropX.</p>
-      <a href="mailto:hello@dropx.africa">hello@dropx.africa</a>
-    </div>
-    <div class="contact-email-method">
-      <h3>Business deliveries</h3>
-      <p>Talk to us about deliveries for your business.</p>
-      <a href="mailto:business@dropx.africa">business@dropx.africa</a>
-    </div>
-  </section>
+  <div class="contact-details">
+    <section aria-labelledby="contact-email-title">
+      <h2 id="contact-email-title">Email us</h2>
+      <div class="contact-emails">
+        <div class="contact-email-method">
+          <h3>General enquiries</h3>
+          <p>Launch updates, merchant enquiries and riding with DropX.</p>
+          <a href="mailto:hello@dropx.africa">hello@dropx.africa</a>
+        </div>
+        <div class="contact-email-method">
+          <h3>Business deliveries</h3>
+          <p>Talk to us about deliveries for your business.</p>
+          <a href="mailto:business@dropx.africa">business@dropx.africa</a>
+        </div>
+      </div>
+    </section>
+    <section class="contact-office" aria-labelledby="contact-office-title">
+      <h2 id="contact-office-title">Office address</h2>
+      <address>
+        <strong>My Yaba Mall by Mainstone</strong><br>
+        324A Herbert Macaulay Way<br>
+        Beside Haier Thermocool showroom<br>
+        Sabo Yaba, Lagos 101245
+      </address>
+      <p>Prowheels Integrated Services Limited trading as DropX</p>
+    </section>
+  </div>
 </main>
 <footer class="standalone-footer"><div class="base">
   <div class="footer-grid">

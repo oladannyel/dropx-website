@@ -61,16 +61,28 @@ export function renderPages(address = "") {
  <style>body{background:#dde8f3;color:#020b1c;font:1.125rem/1.65 system-ui;margin:0}main{max-width:36em;margin:auto;padding:8vh 6vw}a{color:inherit;overflow-wrap:anywhere}h1{font-size:clamp(2.5rem,7vw,4rem);letter-spacing:-.05em;line-height:1.05}.brand{font-weight:900;font-size:1.6rem;text-decoration:none}.home{display:inline-block;background:#ff6b00;font-weight:700;padding:.7em 1em;border-radius:10px;margin-top:1em;text-decoration:none}</style></head><body><main><a class="brand" href="${home}">DropX</a><h1>${title}</h1>${paragraphs.map((p) => (p.startsWith("<h2>") ? p.replace("</h2>", "</h2><p>") + "</p>" : "<p>" + p + "</p>")).join("")}<a class="home" href="${home}">Back to DropX</a></main></body></html>`,
     };
   });
+  const office = site.office;
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "DropX",
+    legalName: office.legalName,
     url: address + "/",
     telephone: site.mainPhone.number,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "orders",
       telephone: site.ordersPhone.number,
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: [office.building, office.street, office.landmark].join(
+        ", ",
+      ),
+      addressLocality: `${office.district}, ${office.city}`,
+      addressRegion: office.city,
+      postalCode: office.postalCode,
+      addressCountry: "NG",
     },
   };
   const social = address

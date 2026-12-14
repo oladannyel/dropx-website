@@ -129,6 +129,11 @@ function contactPage(metadata) {
         ring,
         footerLinks: interiorFooter,
         css: read("site.css") + read("contact.css"),
+        officeLegalName: site.office.legalName,
+        officeBuilding: site.office.building,
+        officeStreet: site.office.street,
+        officeLandmark: site.office.landmark,
+        officeLocality: `${site.office.district}, ${site.office.city} ${site.office.postalCode}`,
       }),
     ]),
   );
