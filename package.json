@@ -1,0 +1,25 @@
+{
+  "name": "dropx-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "npm@11.11.0",
+  "scripts": {
+    "format:check": "prettier --check src scripts tests *.mjs package.json",
+    "lint": "eslint src scripts tests",
+    "check": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test:unit": "node --experimental-test-coverage --test-coverage-include=src/config/site.mjs --test-coverage-lines=80 --test-coverage-functions=80 --test-coverage-branches=80 --test tests/config.test.mjs",
+    "test:links": "node --test tests/links.test.mjs",
+    "test:visual": "node tests/baseline.mjs",
+    "verify": "npm run format:check && npm run lint && npm run check && npm run test:unit && npm run build && npm run test:links && npm run test:visual"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/node": "25.9.1",
+    "eslint": "9.39.5",
+    "playwright-core": "1.60.0",
+    "prettier": "3.9.6",
+    "typescript": "5.9.3"
+  }
+}
