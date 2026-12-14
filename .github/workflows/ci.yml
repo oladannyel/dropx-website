@@ -2,6 +2,9 @@ name: Website checks
 on: [push, pull_request]
 permissions:
   contents: read
+concurrency:
+  group: website-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   foundation:
     runs-on: ubuntu-latest
@@ -17,9 +20,26 @@ jobs:
       - run: npm install --global npm@11.11.0
       - run: npm ci --ignore-scripts
       - run: npm run verify
+      - name: Check generated HTML is current
+        run: git diff --exit-code -- index.html
       - run: npm audit --omit=dev --audit-level=high
       - name: Scan repository history for secrets
         run: |
           go install github.com/zricethezav/gitleaks/v8@v8.24.2
           "$(go env GOPATH)/bin/gitleaks" git --redact --no-banner .
 
+
+      - name: Save test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checks-${{ github.sha }}
+          path: test-results/
+          retention-days: 7
+      - name: Save verified static preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: preview-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

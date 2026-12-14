@@ -17,3 +17,13 @@ The static Node build uses HTML partials, strict TypeScript checking of JavaScri
 The browser tests intercept drafts, inject fixture responses into the test page only and exercise the five forms. Chrome captures nine layout widths in test-results with fallback fonts and reduced motion. Review screenshots for intentional changes. Cross-browser testing and a persistent visual regression baseline remain open.
 
 See [masterplan.md](masterplan.md) for the phase gates. No production deployment is configured.
+
+## Phase 4 checks
+
+Run npm run verify to build and exercise the site. After building, npm run test:a11y checks seven Chrome states with axe-core. It blocks serious and critical violations. Manual keyboard, screen-reader and real-device checks still apply.
+
+Run npm run test:release to inventory dist and exercise a local backup and recovery drill. The test writes test-results/manifest.json with SHA-256 digests, byte counts and the GitHub revision if available. Test databases are synthetic and outside dist.
+
+The workflow keeps test reports and successful static previews for seven days. Inspect the checks and preview artifacts for the same revision. Verify the revision and file digests before promotion. The preview contains the static email fallback. No workflow deploys to a public host.
+
+For a failed staged frontend release, pause promotion, retain the failing revision and diagnostics, and restore the previous compatible static artifact. Keep the current registration store. Check all forms and reconcile submissions received during recovery before resuming. Restore backups only into an isolated database for verification. Record revision IDs, timestamps and recovery evidence in the master plan.

@@ -2,7 +2,7 @@
 
 **Goal** — Help Lagos customers, merchants, riders and businesses register interest before launch. Measure demand by area and make every successful submission available to the team.
 
-**Current status** — Local Git records confirm pushes for Phase 1 (7c053b9) and Phase 2 (d59e3b1). Remote CI remains unverified. Phase 3 supports local SQLite registration with synthetic data. The standalone HTML still uses email drafts. No production collection or delivery is enabled.
+**Current status** — Local Git records confirm pushes for Phase 1 (7c053b9), Phase 2 (d59e3b1) and Phase 3 (5d67f55). Remote CI remains unverified. Phase 3 supports local SQLite registration with synthetic data. The standalone HTML still uses email drafts. No production collection or delivery is enabled.
 
 **Scope** — Preserve the visual identity, food photography, Lagos voice and “Chop well. Pay less.” Keep ordering, payments, live tracking, document verification and app downloads outside the pre-launch release. Phases 1–6 cover the public waitlist. Phases 7–8 follow separately.
 
@@ -135,6 +135,8 @@ Local evidence — npm run verify passed on the Node preview. Chrome submitted a
 - [ ] **Phase 3 gate** — Integration and browser tests pass against isolated data. A successful submission survives reload, duplicates create no extra notifications, and a failed save never displays success. Staff can reconcile records and delivery status.
 
 ## Phase 4 — CI/CD and release controls
+
+Local progress — Chrome and axe-core cover desktop, mobile, menu, customer validation and three dialog error states. The release test inventories the build, detects tampering and unexpected files, checks a synthetic SQLite backup and verifies frontend recovery without replacing newer registrations. The workflow adds evidence and static preview artifacts. Remote Actions, enforced checks, performance gates, hosted environments, alert routing and a staging rollback drill remain unverified.
 
 - [ ] **4.1 Isolate environments.** Separate local, PR preview, staging and production credentials, databases, email recipients and analytics. Use synthetic data in tests. Restrict preview access and prevent indexing. Never expose production secrets to PR jobs.
 - [ ] **4.2 Enforce PR checks.** Run the required checks above on each revision. Build and deploy a preview, run browser, accessibility, screenshot and performance checks, then publish redacted reports. Pin third-party actions to reviewed revisions, limit workflow permissions and enable Dependabot.
