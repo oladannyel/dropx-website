@@ -2,7 +2,7 @@
 
 **Goal** — Help Lagos customers, merchants, riders and businesses register interest before launch. Measure demand by area and make every successful submission available to the team.
 
-**Current status** — Local Git records confirm pushes for Phase 1 (7c053b9) and Phase 2 (d59e3b1). Remote CI remains unverified. Phase 3 supports local SQLite registration with synthetic data. The standalone HTML still uses email drafts. No production collection or delivery is enabled.
+**Current status** — Local Git records confirm pushes for Phase 1 (7c053b9), Phase 2 (d59e3b1), Phase 3 (5d67f55) and Phase 4 (e8c3efe). Remote CI remains unverified. Phase 3 supports local SQLite registration with synthetic data. The standalone HTML still uses email drafts. No production collection or delivery is enabled.
 
 **Scope** — Preserve the visual identity, food photography, Lagos voice and “Chop well. Pay less.” Keep ordering, payments, live tracking, document verification and app downloads outside the pre-launch release. Phases 1–6 cover the public waitlist. Phases 7–8 follow separately.
 
@@ -136,6 +136,8 @@ Local evidence — npm run verify passed on the Node preview. Chrome submitted a
 
 ## Phase 4 — CI/CD and release controls
 
+Local progress — Chrome and axe-core cover desktop, mobile, menu, customer validation and three dialog error states. The release test inventories the build, detects tampering and unexpected files, checks a synthetic SQLite backup and verifies frontend recovery without replacing newer registrations. The workflow adds evidence and static preview artifacts. Remote Actions, enforced checks, performance gates, hosted environments, alert routing and a staging rollback drill remain unverified.
+
 - [ ] **4.1 Isolate environments.** Separate local, PR preview, staging and production credentials, databases, email recipients and analytics. Use synthetic data in tests. Restrict preview access and prevent indexing. Never expose production secrets to PR jobs.
 - [ ] **4.2 Enforce PR checks.** Run the required checks above on each revision. Build and deploy a preview, run browser, accessibility, screenshot and performance checks, then publish redacted reports. Pin third-party actions to reviewed revisions, limit workflow permissions and enable Dependabot.
 - [ ] **4.3 Control promotion.** After merge, test the exact release commit in staging. Record artifact identity and environment settings. Require approval for production, serialize deployments and reject stale releases. Promote the tested artifact where supported. Recheck any environment-specific rebuild.
@@ -143,6 +145,8 @@ Local evidence — npm run verify passed on the Node preview. Chrome submitted a
 - [ ] **Phase 4 gate** — Demonstrate a blocked bad PR, passing preview, approved staging candidate and successful rollback drill. Attach workflow runs and recovery timing.
 
 ## Phase 5 — Release readiness
+
+Local checkpoint — 20 deferred images, prioritized hero, reduced scroll work, preview indexing controls, production metadata generator, contact and error pages, privacy and terms drafts. Local mobile transfer ranged from 256 to 449 KB across two runs with external fonts blocked. Public domain, mailboxes, policy review, live sharing previews, performance audit, real devices, hosting and monitoring remain open.
 
 - [ ] **5.1 Optimize assets.** Generate responsive images, prioritize the hero, lazy-load distant images, reserve dimensions, optimize the rider cutout and self-host licensed fonts. Remove unused assets and avoid redundant scroll work. Check the performance budgets.
 - [ ] **5.2 Complete accessibility QA.** Run the full browser and device matrix. Check form labels, touch targets, zoom, focus, error announcements, menu behaviour, FAQ, horizontal shop scrolling and reduced motion. Record device, browser and result.

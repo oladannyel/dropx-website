@@ -22,9 +22,22 @@ if (mover && track && kitchen && home) {
     mover.style.transform =
       "translateX(" + (from + (to - from) * progress) + "px)";
   };
-  addEventListener("scroll", () => requestAnimationFrame(update), {
-    passive: true,
-  });
+  let pending = false;
+  addEventListener(
+    "scroll",
+    () => {
+      if (pending || reduced.matches) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        const rect = track.getBoundingClientRect();
+        if (rect.bottom >= 0 && rect.top <= innerHeight) update();
+      });
+    },
+    {
+      passive: true,
+    },
+  );
   addEventListener("resize", update);
   reduced.addEventListener("change", update);
   update();

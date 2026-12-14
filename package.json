@@ -15,8 +15,11 @@
     "test:links": "node --test tests/links.test.mjs",
     "test:e2e": "node tests/flows.mjs",
     "test:visual": "node tests/baseline.mjs",
-    "verify": "npm run format:check && npm run lint && npm run check && npm run test:unit && npm run build && npm run test:links && npm run test:integration && npm run test:e2e && npm run test:visual",
-    "leads": "node scripts/leads.mjs"
+    "verify": "npm run format:check && npm run lint && npm run check && npm run test:unit && npm run build && npm run test:links && npm run test:integration && npm run test:e2e && npm run test:visual && npm run test:a11y && npm run test:release && npm run test:readiness",
+    "leads": "node scripts/leads.mjs",
+    "test:a11y": "node tests/accessibility.mjs",
+    "test:release": "node --test tests/release.test.mjs",
+    "test:readiness": "node tests/readiness.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
@@ -24,6 +27,7 @@
     "eslint": "9.39.5",
     "playwright-core": "1.60.0",
     "prettier": "3.9.6",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "axe-core": "4.12.0"
   }
 }
