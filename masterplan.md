@@ -2,7 +2,7 @@
 
 **Goal** — Help Lagos customers, merchants, riders and businesses register interest before launch. Measure demand by area and make every successful submission available to the team.
 
-**Current status** — Audit complete. All implementation phases are open. The existing `index.html` is the design reference. Both customer forms currently open email drafts. The initial browser checks covered local assets, section targets and FAQ behaviour with fallback fonts. They do not certify a release.
+**Current status** — Phase 1 was pushed to the foundation branch at 7c053b9. Remote CI remains unverified. Phase 2 passed local checks. The five forms still require visitors to send an email draft. Persistent registration starts in Phase 3.
 
 **Scope** — Preserve the visual identity, food photography, Lagos voice and “Chop well. Pay less.” Keep ordering, payments, live tracking, document verification and app downloads outside the pre-launch release. Phases 1–6 cover the public waitlist. Phases 7–8 follow separately.
 
@@ -80,11 +80,13 @@ These are proposed acceptance targets, not measured scores. Define the following
 
 ## Phase 2 — Pre-launch UX and copy
 
-- [ ] **2.1 Set expectations.** Remove unconfirmed December 2026 dates from visible copy and metadata. Confirm permission to show partner logos. Hide unverified claims about coverage, pricing, wallets, tracking, apps and business plans.
-- [ ] **2.2 Restore navigation.** Add a mobile menu for all sections and FAQs. Test keyboard operation, Escape, focus return, sticky-header offsets, browser back and the 860/861 px breakpoint. Make the header CTA focus the waitlist field.
-- [ ] **2.3 Build the forms.** Use one customer component in the hero and footer with unique IDs. Add distinct merchant, rider and business forms. Route “Your name here” to the merchant form. Keep email as a secondary contact. Use a searchable Lagos area list with an Other option.
-- [ ] **2.4 Test interaction states.** Use fixtures for empty, invalid, submitting, saved, repeated, offline, server error and rate-limited states. Preserve input on retry. Announce errors and success. Do not show simulated success on a public build.
+- [ ] **2.1 Set expectations.** Remove unconfirmed December 2026 dates from visible copy and metadata. Keep both existing merchant logos as requested. Review permissions before public release. Hide unverified claims about coverage, pricing, wallets, tracking, apps and business plans.
+- [x] **2.2 Restore navigation.** Add a mobile menu for all sections and FAQs. Test keyboard operation, Escape, focus return, sticky-header offsets, browser back and the 860/861 px breakpoint. Make the header CTA focus the waitlist field.
+- [x] **2.3 Build the forms.** Use one customer component in the hero and footer with unique IDs. Add distinct merchant, rider and business forms. Route “Your name here” to the merchant form. Keep email as a secondary contact. Use a searchable Lagos area list with an Other option.
+- [x] **2.4 Test interaction states.** Use fixtures for empty, invalid, submitting, saved, repeated, offline, server error and rate-limited states. Preserve input on retry. Announce errors and success. Do not show simulated success on a public build.
 - [ ] **Phase 2 gate** — All controls have a tested destination or action. Navigation, content review, fixture-based form tests, keyboard checks and responsive screenshots pass. No page-wide overflow or hidden essential actions.
+
+Local checks — npm run verify passed with Chrome at 320, 360, 390, 430, 768, 860, 861, 1024 and 1440 px. Both original logo images match Phase 1. Navigation, dialogs, validation, draft handoff and response fixtures passed. Public email delivery, final approval of claims and remote CI remain unverified.
 
 ### Recommended copy
 

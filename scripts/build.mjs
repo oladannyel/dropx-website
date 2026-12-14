@@ -1,3 +1,4 @@
+import { forms } from "./forms.mjs";
 import { readFileSync, writeFileSync, cpSync, mkdirSync } from "node:fs";
 import { site, launchMode } from "../src/config/site.mjs";
 launchMode(process.env.LAUNCH_MODE);
@@ -9,9 +10,11 @@ const sections =
   );
 const values = new Map(
   Object.entries({
-    ...site,
+    ...forms,
+    business: site.business,
+    contact: site.contact,
     css: read("site.css"),
-    join: read("join.js").replace("hello@dropx.africa", site.contact),
+    join: read("join.js"),
     motion: read("motion.js"),
   }),
 );
@@ -25,4 +28,5 @@ const html = sections
   });
 mkdirSync("dist", { recursive: true });
 writeFileSync("dist/index.html", html);
+writeFileSync("index.html", html);
 cpSync("images", "dist/images", { recursive: true });

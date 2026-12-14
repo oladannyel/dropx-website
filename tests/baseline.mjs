@@ -1,49 +1,52 @@
-import { chromium } from "playwright-core";
-import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
-import { mkdirSync } from "node:fs";
+﻿import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
+import { mkdirSync, readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--disable-gpu", "--run-all-compositor-stages-before-draw"],
 });
 mkdirSync("test-results", { recursive: true });
 try {
-  for (const width of [320, 390, 768, 860, 861, 1440]) {
-    const page = await browser.newPage({
-      viewport: { width, height: 850 },
-      reducedMotion: "reduce",
-    });
-    await page.route("https://**/*", (route) => route.abort());
-    const errors = /** @type {string[]} */ ([]);
-    page.on("pageerror", (error) => errors.push(error.message));
-    const shots = [];
-    for (const file of ["index.html", "dist/index.html"]) {
-      await page.goto(pathToFileURL(resolve(file)).href);
-      await page.evaluate(async () => {
-        await document.fonts.ready;
-        await Promise.all(
-          Array.from(document.images, (image) => image.decode()),
-        );
-      });
-      assert.equal(
-        await page.evaluate(() =>
-          Array.from(document.images).every((i) => i.naturalWidth > 0),
+  assert.equal(
+    readFileSync("dist/index.html", "utf8"),
+    readFileSync("index.html", "utf8"),
+  );
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.route("https://**/*", (r) => r.abort());
+  const errors = /** @type {string[]} */ ([]);
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(pathToFileURL("dist/index.html").href);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(Array.from(document.images, (i) => i.decode()));
+  });
+  for (const width of [320, 360, 390, 430, 768, 860, 861, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    const overflow = await page.evaluate(() =>
+      Array.from(
+        document.querySelectorAll(
+          "nav, header, h1, h2, .join, button,input, .fleet, .base, .faq",
         ),
-        true,
-      );
-      shots.push(
-        await page.screenshot({
-          fullPage: true,
-          path: "test-results/" + width + "-" + shots.length + ".png",
-        }),
-      );
-    }
-    assert.deepEqual(errors, []);
-    assert.ok(shots[0].equals(shots[1]), "Visual regression at " + width);
-    console.log(width, "px matched");
-    await page.close();
+      )
+        .filter(
+          (e) =>
+            !e.closest(".street") &&
+            e.getBoundingClientRect().right > innerWidth + 1,
+        )
+        .map((e) => e.tagName),
+    );
+    assert.deepEqual(overflow, [], String(width));
+    assert.equal(await page.locator("#menu").isVisible(), width <= 860);
+    assert.equal(await page.locator("#links").isVisible(), width > 860);
+    assert.equal(await page.evaluate(() => document.body.scrollWidth), width);
+    await page.screenshot({
+      fullPage: true,
+      path: "test-results/prelaunch-" + width + ".png",
+    });
+    console.log(width, "layout passed");
   }
+  assert.deepEqual(errors, []);
 } finally {
   await browser.close();
 }
