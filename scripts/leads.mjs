@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { openStore, optOut, erase } from "../src/server/store.mjs";
-const file = ".local/registrations.sqlite";
+const file = process.env.DATABASE_PATH || ".local/registrations.sqlite";
 if (!existsSync(file)) throw Error("Run npm run preview first.");
 const db = openStore(file);
 const [command = "summary", argument] = process.argv.slice(2);

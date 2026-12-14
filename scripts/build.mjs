@@ -10,7 +10,9 @@ const sections =
     " ",
   );
 const preview = renderPages();
-const release = renderPages(process.env.PUBLIC_ORIGIN);
+const release = renderPages(
+  process.env.APP_ENV === "staging" ? undefined : process.env.PUBLIC_ORIGIN,
+);
 const values = new Map(
   Object.entries({
     ...forms,

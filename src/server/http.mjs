@@ -4,9 +4,9 @@ import { Buffer } from "node:buffer";
 import { validate } from "./registration.mjs";
 import { register } from "./store.mjs";
 
-/** @param {import('node:sqlite').DatabaseSync} db @param {number} [limit] */
-export function previewServer(db, limit = 30) {
-  const html = readFileSync("dist/index.html", "utf8")
+/** @param {import('node:sqlite').DatabaseSync} db @param {number} [limit] @param {Pick<ReturnType<typeof import("./deployment.mjs").settings>,"mode"|"origin">} [config] */
+export function previewServer(db, limit = 30, config) {
+  const local = readFileSync("dist/index.html", "utf8")
     .replaceAll(
       '<form class="join"',
       '<form data-local="true" data-endpoint="/api/register" class="join"',
@@ -23,6 +23,29 @@ export function previewServer(db, limit = 30) {
       "<fieldset disabled>",
       '<span hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></span><fieldset disabled>',
     );
+  const html = config
+    ? local
+        .replaceAll('data-local="true" ', "")
+        .replaceAll(
+          "Try the DropX waitlist.",
+          "Get an email when DropX reaches your area.",
+        )
+        .replaceAll(
+          "Local test only. Use sample details. No email will be sent.",
+          config.mode === "staging"
+            ? "Staging only. Use sample details."
+            : "We’ll use your details to respond to your request.",
+        )
+    : local;
+  if (html.match(/data-endpoint=/g)?.length !== 5)
+    throw Error("Registration forms missing");
+  if (
+    config?.mode === "production" &&
+    !html.includes('rel="canonical" href="' + config.origin + '/"')
+  )
+    throw Error("Rebuild with the production origin");
+  if (config?.mode === "staging" && !html.includes("noindex"))
+    throw Error("Rebuild for staging");
   let start = Date.now(),
     attempts = 0;
   return createServer(async (req, res) => {
@@ -35,9 +58,42 @@ export function previewServer(db, limit = 30) {
       res.writeHead(code, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ accepted: code === 202 }));
     }
-    const host = "127.0.0.1:" + req.socket.localPort;
+    const host = config
+      ? new URL(config.origin).host
+      : "127.0.0.1:" + req.socket.localPort;
+    if (config?.mode !== "production") res.setHeader("X-Robots-Tag", "noindex");
+    res.setHeader(
+      "Permissions-Policy",
+      "camera=(), microphone=(), geolocation=()",
+    );
+    res.setHeader(
+      "Content-Security-Policy",
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'",
+    );
     if (req.headers.host !== host) return reply(403);
-    const path = req.url ?? "";
+    const path = (req.url ?? "").split("?")[0];
+    if (req.method === "GET" && path === "/healthz") {
+      try {
+        db.prepare("SELECT id FROM leads LIMIT 1").get();
+        res.writeHead(200);
+        res.end("ok");
+      } catch {
+        reply(503);
+      }
+      return;
+    }
+    if (
+      req.method === "GET" &&
+      ["/robots.txt", "/sitemap.xml"].includes(path)
+    ) {
+      res.writeHead(200, {
+        "Content-Type": path.endsWith(".xml")
+          ? "application/xml"
+          : "text/plain",
+      });
+      res.end(readFileSync("dist" + path));
+      return;
+    }
     if (req.method === "GET" && ["/", "/index.html"].includes(path)) {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       res.end(html);
@@ -61,14 +117,15 @@ export function previewServer(db, limit = 30) {
       );
       res.writeHead(found ? 200 : 404, {
         "Content-Type": "text/html; charset=utf-8",
-        "X-Robots-Tag": "noindex",
+        ...(!found ? { "X-Robots-Tag": "noindex" } : {}),
       });
       res.end(readFileSync(found ? "dist" + path : "dist/404.html"));
       return;
     }
     if (path !== "/api/register") return reply(404);
     if (req.method !== "POST") return reply(405);
-    if (req.headers.origin !== "http://" + host) return reply(403);
+    if (req.headers.origin !== (config?.origin ?? "http://" + host))
+      return reply(403);
     if (req.headers["content-type"]?.split(";")[0] !== "application/json")
       return reply(415);
     if (Date.now() - start >= 60000) {

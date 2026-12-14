@@ -4,7 +4,7 @@ const pages = [
   [
     "privacy.html",
     "Privacy",
-    "Email forms prepare a draft on your device. DropX receives your details when you send it. Forms marked “Local test only” save sample entries on the preview computer without sending email.",
+    "When you submit a registration, we store your contact details and the information you enter. We use an email service to send confirmations and notify our team. Email forms prepare a draft on your device. DropX receives your details when you send it. Forms marked “Local test only” save sample entries on the preview computer without sending email.",
     "We use your email and the details you provide to respond to your enquiry or send the launch updates you request. Please leave out payment details and identity documents.",
     "This site loads fonts from Google Fonts. Your browser contacts Google to download them.",
     "To stop updates or request a correction or deletion, email " + email + ".",
