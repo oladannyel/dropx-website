@@ -1,7 +1,6 @@
 import { site } from "../src/config/site.mjs";
 const email = '<a href="mailto:' + site.contact + '">' + site.contact + "</a>";
 const mainPhone = `<a href="tel:${site.mainPhone.number}">${site.mainPhone.display}</a>`;
-const ordersPhone = `<a href="tel:${site.ordersPhone.number}">${site.ordersPhone.display}</a>`;
 const pages = [
   [
     "privacy.html",
@@ -30,20 +29,6 @@ const pages = [
     "<h2>Registrations and enquiries</h2>Use accurate contact details and only share information you have permission to provide. Please leave out passwords, card details and identity documents. This registration service is intended for adults. If you are under 18, please ask a parent or guardian to contact us. Submitting an enquiry does not create a partnership, employment or delivery agreement.",
     "<h2>Availability and use</h2>Illustrations show the planned service. Launch areas and features may change. Use the site lawfully and avoid interfering with the service or submitting spam. Any future ordering, partnership or rider service will have its own terms.",
     "<h2>Privacy and legal rights</h2>Our <a href='privacy.html'>privacy notice</a> explains how we handle your details and how to stop updates. Nigerian law applies. These terms preserve any rights and remedies that cannot be waived under applicable law.",
-  ],
-  [
-    "contact.html",
-    "Contact DropX",
-    `Call ${mainPhone} for general enquiries.`,
-    `Call ${ordersPhone} for orders.`,
-    "For launch updates, merchant enquiries or riding with DropX, email " +
-      email +
-      ".",
-    'For business deliveries, email <a href="mailto:' +
-      site.business +
-      '">' +
-      site.business +
-      "</a>.",
   ],
   [
     "404.html",
@@ -76,11 +61,36 @@ export function renderPages(address = "") {
  <style>body{background:#dde8f3;color:#020b1c;font:1.125rem/1.65 system-ui;margin:0}main{max-width:36em;margin:auto;padding:8vh 6vw}a{color:inherit;overflow-wrap:anywhere}h1{font-size:clamp(2.5rem,7vw,4rem);letter-spacing:-.05em;line-height:1.05}.brand{font-weight:900;font-size:1.6rem;text-decoration:none}.home{display:inline-block;background:#ff6b00;font-weight:700;padding:.7em 1em;border-radius:10px;margin-top:1em;text-decoration:none}</style></head><body><main><a class="brand" href="${home}">DropX</a><h1>${title}</h1>${paragraphs.map((p) => (p.startsWith("<h2>") ? p.replace("</h2>", "</h2><p>") + "</p>" : "<p>" + p + "</p>")).join("")}<a class="home" href="${home}">Back to DropX</a></main></body></html>`,
     };
   });
+  const office = site.office;
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "DropX",
+    legalName: office.legalName,
+    url: address + "/",
+    telephone: site.mainPhone.number,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "orders",
+      telephone: site.ordersPhone.number,
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: [office.building, office.street, office.landmark].join(
+        ", ",
+      ),
+      addressLocality: `${office.district}, ${office.city}`,
+      addressRegion: office.city,
+      postalCode: office.postalCode,
+      addressCountry: "NG",
+    },
+  };
   const social = address
-    ? `<meta property="og:url" content="${address}/"><meta property="og:image" content="${address}/images/hero.jpg"><meta property="og:image:alt" content="A DropX rider at a Lagos gate"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "DropX", url: address + "/", telephone: site.mainPhone.number, contactPoint: { "@type": "ContactPoint", contactType: "orders", telephone: site.ordersPhone.number } })}</script>`
+    ? `<meta property="og:url" content="${address}/"><meta property="og:image" content="${address}/images/hero.jpg"><meta property="og:image:alt" content="A DropX rider at a Lagos gate"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify(organization)}</script>`
     : "";
   return {
     files,
+    contactMeta: meta("contact.html"),
     campaignURL: address ? address + "/waitlist" : "",
     campaignMeta:
       meta("waitlist") +

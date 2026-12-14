@@ -404,18 +404,105 @@ footer {
   line-height: 0.92;
 }
 .base {
+  max-width: 1320px;
+  margin-inline: auto;
+  font-size: 0.94rem;
+}
+.end + .base {
+  margin-top: clamp(48px, 7vw, 96px);
+  padding-top: clamp(28px, 4vw, 50px);
+  border-top: 1px solid #ffffff2e;
+}
+.standalone-footer {
+  padding-top: clamp(32px, 4.5vw, 60px);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.85fr 1fr;
+  gap: 24px clamp(24px, 6vw, 88px);
+}
+.footer-brand .logo {
+  width: fit-content;
+}
+.footer-brand .mark path:nth-child(4) {
+  fill: #2a3a5c;
+}
+.footer-brand p {
+  color: #d4dce7;
+  margin-top: 8px;
+}
+.footer-nav,
+.footer-contact {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 5px;
+  font-weight: 400;
+  min-width: 0;
+}
+.footer-heading {
+  font-size: 1.06rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.footer-contact dl {
+  display: grid;
+  gap: 4px;
+}
+.footer-contact dl div {
+  display: grid;
+  grid-template-columns: 3.7rem 1fr;
+  gap: 4px;
+}
+.footer-contact dt {
+  color: #d4dce7;
+}
+.footer-contact dd a {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.footer-bottom {
+  border-top: 1px solid #ffffff2e;
+  margin-top: clamp(22px, 3.5vw, 42px);
+  padding-top: 16px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
+  gap: 8px 24px;
   justify-content: space-between;
   align-items: center;
-  margin-top: clamp(64px, 8vw, 120px);
+  color: #d4dce7;
+  font-size: 0.87rem;
+}
+.footer-bottom nav {
+  gap: 16px;
+  font-size: inherit;
+  font-weight: 400;
 }
 footer .join p {
   color: #d4dce7;
 }
 .base a {
-  padding: 10px 0;
+  padding: 0;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.base a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 680px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 390px) {
+  .footer-contact dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
 }
 @media (max-width: 860px) {
   .sub,

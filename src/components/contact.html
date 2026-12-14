@@ -1,0 +1,54 @@
+<header class="contact-header">
+  {{logo}}
+  <nav aria-label="Main"><a class="btn" href="waitlist.html">Join the waitlist</a></nav>
+</header>
+<main id="main" class="contact-page">
+  <section class="contact-hero" aria-labelledby="contact-title">
+    <div class="contact-hero-inner">
+      <div class="contact-intro">
+        <h1 id="contact-title">Contact <span class="ring">us.{{ring}}</span></h1>
+        <p>Call DropX for general enquiries or to place an order.</p>
+        <div class="contact-phones">
+          <a class="contact-phone" href="tel:{{mainPhoneNumber}}">
+            <span>Main line</span>
+            <strong>{{mainPhone}}</strong>
+          </a>
+          <a class="contact-phone" href="tel:{{ordersPhoneNumber}}">
+            <span>Orders</span>
+            <strong>{{ordersPhone}}</strong>
+          </a>
+        </div>
+      </div>
+      <img class="contact-image" src="images/rider.jpg" alt="" width="1200" height="800">
+    </div>
+  </section>
+  <div class="contact-details">
+    <section aria-labelledby="contact-email-title">
+      <h2 id="contact-email-title">Email us</h2>
+      <div class="contact-emails">
+        <div class="contact-email-method">
+          <h3>General enquiries</h3>
+          <p>Launch updates, merchant enquiries and riding with DropX.</p>
+          <a href="mailto:{{contact}}">{{contact}}</a>
+        </div>
+        <div class="contact-email-method">
+          <h3>Business deliveries</h3>
+          <p>Talk to us about deliveries for your business.</p>
+          <a href="mailto:{{business}}">{{business}}</a>
+        </div>
+      </div>
+    </section>
+    <section class="contact-office" aria-labelledby="contact-office-title">
+      <h2 id="contact-office-title">Office address</h2>
+      <address>
+        <strong>{{officeBuilding}}</strong><br>
+        {{officeStreet}}<br>
+        {{officeLandmark}}<br>
+        {{officeLocality}}
+      </address>
+      <p>{{officeLegalName}} trading as DropX</p>
+    </section>
+  </div>
+</main>
+<footer class="standalone-footer">{{footerLinks}}</footer>
+</body></html>
