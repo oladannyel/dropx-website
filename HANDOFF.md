@@ -43,6 +43,10 @@ node --env-file=/etc/dropx/site.env scripts/start.mjs
 - [ ] Take a consistent SQLite backup, restore it separately, run integrity_check and reconcile counts. Record recovery time and backup ownership. Confirm the retention schedule, privacy and terms copy, merchant permissions, and named leads owners with the business.
 - [ ] Record commit, checks, test results, monitoring contacts and rollback release in masterplan.md. Obtain explicit launch approval.
 
+## Privacy review
+
+Use [the privacy review checklist](PRIVACY-REVIEW.md) to confirm the controller details, retention and provider settings. JB determines and verifies the routing inboxes. Privacy and terms are drafts for review.
+
 ## Production and rollback
 
 For production use APP_ENV=production, a fresh persistent production database, the approved PUBLIC_ORIGIN, verified MAIL_FROM and live API key. Clear TEST_INBOX and set MERCHANT_INBOX, RIDER_INBOX and BUSINESS_INBOX. Rebuild with production settings to generate canonical links, sitemap and social metadata. Repeat smoke checks with authorized test recipients. Keep staging data out of production.

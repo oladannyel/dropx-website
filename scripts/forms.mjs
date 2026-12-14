@@ -76,7 +76,7 @@ function form(kind, id) {
  ${customer ? '<p class="benefit">Get an email when DropX reaches your area.</p>' : ""}<fieldset disabled>${fields[kind]}<button type="submit">${titles[kind]}</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to ${customer ? "request launch updates" : "contact us"}.</p>
  <p role="status" aria-live="polite" tabindex="-1"></p>
- ${customer ? '<a class="privacy" href="privacy.html">How we use your details</a>' : ""}
+ <a class="privacy" href="privacy.html">How we use your details</a>
  <noscript>Email <a href="mailto:${address}">${address}</a> to reach us.</noscript></form>`;
 }
 const dialogs = /** @type {const} */ (["merchant", "rider", "business"]);
