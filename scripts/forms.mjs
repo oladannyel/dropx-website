@@ -72,7 +72,7 @@ function form(kind, id) {
         'maxlength="250" placeholder="What do you need to send?"',
       ),
   };
-  return `<form class="join" aria-label="${titles[kind]}" data-kind="${kind}" data-address="${address}" method="post" novalidate>
+  return `<form class="join" aria-label="${titles[kind]}" data-source="${id}" data-kind="${kind}" data-address="${address}" method="post" novalidate>
  <fieldset disabled>${fields[kind]}<button type="submit">${titles[kind]}</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to ${customer ? "request launch updates" : "contact us"}.</p>
  <p role="status" aria-live="polite"></p>
