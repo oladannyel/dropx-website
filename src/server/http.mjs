@@ -16,6 +16,10 @@ export function previewServer(db, limit = 30) {
       '<p class="hint">Local test only. Use sample details. No email will be sent.</p>',
     )
     .replaceAll(
+      "Get an email when DropX reaches your area.",
+      "Try the DropX waitlist.",
+    )
+    .replaceAll(
       "<fieldset disabled>",
       '<span hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></span><fieldset disabled>',
     );

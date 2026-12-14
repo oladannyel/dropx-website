@@ -31,7 +31,16 @@ if (toggle && links) {
   });
   matchMedia("(max-width: 860px)").addEventListener("change", closeMenu);
 }
-document.querySelector("nav .btn")?.addEventListener("click", () => {
+document.querySelector("nav .btn")?.addEventListener("click", (event) => {
+  if (document.querySelector(".hero .again")) {
+    event.preventDefault();
+    const again = document.querySelector(".hero .again");
+    if (again instanceof HTMLElement) again.focus();
+    document
+      .querySelector(".hero [role=status]")
+      ?.scrollIntoView({ block: "center" });
+    return;
+  }
   document.getElementById("top-area")?.focus({ preventScroll: true });
 });
 document.querySelectorAll("[data-open]").forEach((trigger) => {
@@ -71,15 +80,57 @@ function problem(input) {
 document.querySelectorAll("form[data-kind]").forEach((form) => {
   if (!(form instanceof HTMLFormElement)) return;
   const group = form.querySelector("fieldset");
-  const status = form.querySelector("[role=status]");
+  const status = form.querySelector("p[role=status]");
   const submit = form.querySelector("button");
-  if (!group || !status || !submit) return;
+  if (!group || !(status instanceof HTMLElement) || !submit) return;
   const title = submit.textContent;
   const inputs = Array.from(form.querySelectorAll("input,select")).filter(
     (input) =>
       input instanceof HTMLInputElement || input instanceof HTMLSelectElement,
   );
   let requestId = "";
+  function clearResult() {
+    if (status instanceof HTMLElement) {
+      status.parentElement?.querySelector(".again")?.remove();
+      status.replaceChildren();
+      delete status.dataset.state;
+    }
+  }
+  function showResult(saved = false) {
+    if (!(form instanceof HTMLFormElement)) return;
+    if (!(status instanceof HTMLElement)) return;
+    const local = form.dataset.local === "true";
+    const heading = document.createElement("strong");
+    heading.textContent = saved
+      ? local
+        ? "Saved locally"
+        : "Thanks! You’re on the list."
+      : "One last step";
+    const message = document.createElement("span");
+    message.textContent = saved
+      ? local
+        ? "Local test complete. No email sent."
+        : "We’ll email you when we launch in your area."
+      : "Send the draft to request updates. If it didn’t open, email " +
+        form.dataset.address +
+        ".";
+    status.dataset.state = saved ? "saved" : "draft";
+    status.replaceChildren(heading, message);
+    if (saved) {
+      const again = document.createElement("button");
+      again.type = "button";
+      again.className = "again";
+      again.textContent = "Use another email";
+      again.addEventListener("click", () => {
+        clearResult();
+        const area = form.querySelector("input[name=area]");
+        if (area instanceof HTMLInputElement) area.focus();
+      });
+      status.after(again);
+    }
+    status.focus({ preventScroll: true });
+    status.scrollIntoView({ block: "nearest" });
+  }
   group.disabled = false;
   for (const input of inputs) {
     input.addEventListener("input", () => {
@@ -96,14 +147,14 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
       input.removeAttribute("aria-invalid");
       const error = document.getElementById(input.id + "-error");
       if (error) error.textContent = "";
-      status.textContent = "";
+      clearResult();
     });
   }
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (group.disabled) return;
     let invalid;
-    status.textContent = "";
+    clearResult();
     for (const input of inputs) {
       const message = problem(input);
       const error = document.getElementById(input.id + "-error");
@@ -126,10 +177,12 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
             input.value.trim(),
         )
         .join("\n");
-      status.textContent =
-        "Send the draft to finish. If it didn’t open, email " +
-        form.dataset.address +
-        ".";
+      if (form.dataset.kind === "customer") showResult();
+      else
+        status.textContent =
+          "Send the draft to finish. If it didn’t open, email " +
+          form.dataset.address +
+          ".";
       location.href =
         "mailto:" +
         form.dataset.address +
@@ -170,11 +223,11 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
         throw new Error("Unconfirmed");
       requestId = "";
       form.reset();
-      status.textContent =
-        form.dataset.local === "true"
-          ? "Thanks! Local test complete. No email sent."
-          : form.dataset.kind === "customer"
-            ? "Thanks! We’ll email you when we launch in your area."
+      if (form.dataset.kind === "customer") showResult(true);
+      else
+        status.textContent =
+          form.dataset.local === "true"
+            ? "Thanks! Local test complete. No email sent."
             : "Thanks! We’ve received your details.";
     } catch {
       status.textContent = "We couldn’t save your details. Try again.";

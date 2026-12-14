@@ -2,7 +2,7 @@
 
 **Goal** — Help Lagos customers, merchants, riders and businesses register interest before launch. Measure demand by area and make every successful submission available to the team.
 
-**Current status** — Local Git records confirm pushes for Phase 1 (7c053b9), Phase 2 (d59e3b1), Phase 3 (5d67f55) and Phase 4 (e8c3efe). Remote CI remains unverified. Phase 3 supports local SQLite registration with synthetic data. The standalone HTML still uses email drafts. No production collection or delivery is enabled.
+**Current status** — Local Git records confirm pushes for Phase 1 (7c053b9), Phase 2 (d59e3b1), Phase 3 (5d67f55), Phase 4 (e8c3efe) and Phase 5 (f94f74b). Remote CI remains unverified. Phase 3 supports local SQLite registration with synthetic data. The standalone HTML still uses email drafts. No production collection or delivery is enabled.
 
 **Scope** — Preserve the visual identity, food photography, Lagos voice and “Chop well. Pay less.” Keep ordering, payments, live tracking, document verification and app downloads outside the pre-launch release. Phases 1–6 cover the public waitlist. Phases 7–8 follow separately.
 
@@ -157,12 +157,16 @@ Local checkpoint — 20 deferred images, prioritized hero, reduced scroll work, 
 
 ## Phase 6 — Publish the public waitlist
 
+**Deferred until actual deployment at the owner’s request.** Continue pre-launch UX and reporting work locally.
+
 - [ ] **6.1 Approve the release.** Confirm the production domain, DNS, HTTPS, sender identity, backups, launch mode, rollback target and on-call owner. Verify all previous sign-offs against the release candidate. Obtain explicit production approval.
 - [ ] **6.2 Deploy and smoke-test.** Verify the public URL, navigation, mobile CTA, forms, notification queue, receipt in a controlled inbox, analytics and error monitoring. Tag synthetic records and exclude them from growth reports. Check that production is indexable and previews remain private.
 - [ ] **6.3 Observe and recover.** Monitor the first 24 hours. Investigate storage errors, unexpected duplicates and delivery failures. If a critical flow breaks, stop promotion, alert the owner, roll back to the compatible release and repeat smoke tests.
 - [ ] **Phase 6 gate** — Production smoke tests and the 24-hour review pass. Reconcile saved leads and notification outcomes. Record the deployed revision, release URL, owner and review time. The public waitlist is now live.
 
 ## Phase 7 — Demand reporting and growth
+
+Local progress — npm run leads -- demand counts active customer registrations by area and first signup placement. These are unverified submissions. Confirmed email ownership, campaign reporting and hosted access controls remain outstanding.
 
 - [ ] **7.1 Build restricted reporting.** Show unique signups by area, audience, date and campaign. Track merchant category, rider vehicle type, funnel completion and delivery failures. Distinguish submitted, verified and opted-out contacts. Count verification only after a recorded verification event.
 - [ ] **7.2 Validate insights.** Compare dashboard totals with known test records. Exclude synthetic traffic and duplicates. Check staff permissions and retention. Use demand and available supply to propose opening areas.
