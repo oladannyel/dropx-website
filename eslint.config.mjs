@@ -4,7 +4,7 @@ export default [
   {
     languageOptions: {
       globals: Object.fromEntries(
-        "HTMLInputElement document location matchMedia innerHeight addEventListener requestAnimationFrame process URL console"
+        "HTMLInputElement HTMLDialogElement HTMLButtonElement HTMLElement HTMLFormElement HTMLSelectElement HTMLTextAreaElement FormData Node fetch Error document location matchMedia innerWidth innerHeight addEventListener requestAnimationFrame process URL console"
           .split(" ")
           .map((k) => [k, "readonly"]),
       ),

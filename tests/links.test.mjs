@@ -11,5 +11,14 @@ test("all local destinations and assets resolve", () => {
     else if (!/^(https:|mailto:|data:)/.test(url))
       assert.ok(existsSync("dist/" + url), url);
   }
-  assert.equal(html.match(/data-join/g)?.length, 3);
+  assert.equal(html.match(/data-kind="customer"/g)?.length, 2);
+  assert.doesNotMatch(
+    html,
+    /December 2026|data-endpoint=|prepaid delivery|Rider app|DropX wallet/,
+  );
+  assert.equal(
+    html.match(/<img alt="(The Meat Embassy|FaaDaaKaa)" src="data:image\/webp/g)
+      ?.length,
+    2,
+  );
 });
