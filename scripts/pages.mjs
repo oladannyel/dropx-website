@@ -1,5 +1,7 @@
 import { site } from "../src/config/site.mjs";
 const email = '<a href="mailto:' + site.contact + '">' + site.contact + "</a>";
+const mainPhone = `<a href="tel:${site.mainPhone.number}">${site.mainPhone.display}</a>`;
+const ordersPhone = `<a href="tel:${site.ordersPhone.number}">${site.ordersPhone.display}</a>`;
 const pages = [
   [
     "privacy.html",
@@ -23,9 +25,7 @@ const pages = [
   [
     "terms.html",
     "Pre-launch website terms",
-    "<strong>Draft for review.</strong> DropX is operated by [registered legal entity]. Contact " +
-      email +
-      " with questions.",
+    `<strong>Draft for review.</strong> DropX is operated by [registered legal entity]. For questions, call ${mainPhone} or email ${email}.`,
     "<h2>What this site offers</h2>DropX is preparing to launch in Lagos. You can request launch updates or enquire about selling, riding or business deliveries. Ordering and payments are unavailable on this site. The waitlist does not reserve a product, price, delivery slot or launch date.",
     "<h2>Registrations and enquiries</h2>Use accurate contact details and only share information you have permission to provide. Please leave out passwords, card details and identity documents. This registration service is intended for adults. If you are under 18, please ask a parent or guardian to contact us. Submitting an enquiry does not create a partnership, employment or delivery agreement.",
     "<h2>Availability and use</h2>Illustrations show the planned service. Launch areas and features may change. Use the site lawfully and avoid interfering with the service or submitting spam. Any future ordering, partnership or rider service will have its own terms.",
@@ -34,6 +34,8 @@ const pages = [
   [
     "contact.html",
     "Contact DropX",
+    `Call ${mainPhone} for general enquiries.`,
+    `Call ${ordersPhone} for orders.`,
     "For launch updates, merchant enquiries or riding with DropX, email " +
       email +
       ".",
@@ -75,7 +77,7 @@ export function renderPages(address = "") {
     };
   });
   const social = address
-    ? `<meta property="og:url" content="${address}/"><meta property="og:image" content="${address}/images/hero.jpg"><meta property="og:image:alt" content="A DropX rider at a Lagos gate"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "DropX", url: address + "/" })}</script>`
+    ? `<meta property="og:url" content="${address}/"><meta property="og:image" content="${address}/images/hero.jpg"><meta property="og:image:alt" content="A DropX rider at a Lagos gate"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "DropX", url: address + "/", telephone: site.mainPhone.number, contactPoint: { "@type": "ContactPoint", contactType: "orders", telephone: site.ordersPhone.number } })}</script>`
     : "";
   return {
     files,
