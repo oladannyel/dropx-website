@@ -8,7 +8,7 @@ test("all local destinations and assets resolve", () => {
   assert.equal(new Set(ids).size, ids.length);
   for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (url.startsWith("#")) assert.ok(ids.includes(url.slice(1)), url);
-    else if (!/^(https:|mailto:|data:)/.test(url))
+    else if (!/^(https:|mailto:|tel:|data:)/.test(url))
       assert.ok(existsSync("dist/" + url), url);
   }
   assert.equal(html.match(/data-kind="customer"/g)?.length, 2);
