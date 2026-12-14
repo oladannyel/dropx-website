@@ -6,6 +6,7 @@
     "noEmit": true,
     "module": "NodeNext",
     "target": "ES2023",
+    "types": ["node"],
     "skipLibCheck": true
   },
   "include": [
