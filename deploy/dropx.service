@@ -1,0 +1,23 @@
+[Unit]
+Description=DropX prelaunch registration service
+After=network-online.target
+
+[Service]
+Type=simple
+User=dropx
+Group=dropx
+WorkingDirectory=/srv/dropx/current
+EnvironmentFile=/etc/dropx/site.env
+ExecStart=/usr/bin/node scripts/start.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/dropx
+
+[Install]
+WantedBy=multi-user.target

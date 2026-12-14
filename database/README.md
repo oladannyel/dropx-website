@@ -8,12 +8,12 @@ POST /api/register accepts a same-origin JSON object up to 8 KiB with a UUID Ide
 
 | Kind | Source | Required input | Uniqueness |
 |---|---|---|---|
-| customer | top or bottom | area, email | normalized email |
+| customer | top, bottom or waitlist | area, email | normalized email |
 | merchant | merchant | company, category, area, name, phone, email | normalized email |
 | rider | rider | name, phone, area, vehicle, ownership | normalized phone |
 | business | business | company, name, email, needs | request key only |
 
-The API stores the purpose version, timestamp, source and normalized fields. Email is lowercased. Nigerian national phone numbers are normalized to +234. The two customer forms share one signup. Repeated business enquiries with distinct keys remain separate. New and existing registrations return the same 202 acknowledgement. An API acknowledgement confirms local storage or an existing signup. Email delivery is independent.
+The API stores the purpose version, timestamp, source and normalized fields. Email is lowercased. Nigerian national phone numbers are normalized to +234. The three customer forms share one signup. Repeated business enquiries with distinct keys remain separate. New and existing registrations return the same 202 acknowledgement. An API acknowledgement confirms local storage or an existing signup. Email delivery is independent.
 
 ## Local operations
 
@@ -25,7 +25,7 @@ Only the local operator should have filesystem access. Do not publish the worksp
 
 Obtain operations approval for the fields, named recipients, access roles, retention period and privacy text. Provision isolated staging and production storage. The local SQLite migration is for the Node preview only. Do not run it on PostgreSQL or an ephemeral serverless filesystem. Verify restricted database permissions and backup restoration before switching to a hosted service.
 
-Registration and notification jobs commit together. Customers get one confirmation job. Merchant and business requests also queue a staff follow-up. Riders queue a staff follow-up without requesting an email address. The dispatcher accepts an injected delivery function and is exercised with test doubles. There is no outbound mail process in the preview.
+Registration and notification jobs commit together. Customers get one confirmation job. Merchant and business requests also queue a staff follow-up. Riders queue a staff follow-up without requesting an email address. The dispatcher accepts an injected delivery function and is exercised with test doubles. There is no outbound mail process in the local preview. The hosted Node entry point runs the Resend worker. See HANDOFF.md for staging and production settings.
 
 Connect a verified sender and approved staff recipients in staging. Use the job ID as a provider idempotency key, recheck opt-out before dispatch and bound delivery time below the two-minute lease. Verify retries after 1, 2 and 4 minutes, failed-job alerts, bounce handling and opt-out. Replace the single loopback rate counter with a shared production limiter and review spam protection before launch.
 Run `npm run leads -- demand` to count active customer submissions by area and first placement. Opted-out records are excluded. Case and outer whitespace are normalized. These counts do not establish email ownership.

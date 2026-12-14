@@ -2,7 +2,7 @@
 
 **Goal** — Help Lagos customers, merchants, riders and businesses register interest before launch. Measure demand by area and make every successful submission available to the team.
 
-**Current status** — Local Git records confirm pushes for Phase 1 (7c053b9), Phase 2 (d59e3b1), Phase 3 (5d67f55), Phase 4 (e8c3efe) and Phase 5 (f94f74b). Remote CI remains unverified. Phase 3 supports local SQLite registration with synthetic data. The standalone HTML still uses email drafts. No production collection or delivery is enabled.
+**Current status** — Local Git records confirm pushes for Phase 1 (7c053b9), Phase 2 (d59e3b1), Phase 3 (5d67f55), Phase 4 (e8c3efe) and Phase 5 (f94f74b). Remote CI remains unverified. Phase 3 supports local SQLite registration with synthetic data. The standalone HTML still uses email drafts. No production collection or delivery is enabled. The JB handoff adds a single-server Node entry point with persistent SQLite and configurable Resend delivery. Live staging validation and deployment remain pending.
 
 **Scope** — Preserve the visual identity, food photography, Lagos voice and “Chop well. Pay less.” Keep ordering, payments, live tracking, document verification and app downloads outside the pre-launch release. Phases 1–6 cover the public waitlist. Phases 7–8 follow separately.
 
@@ -165,6 +165,8 @@ Local checkpoint — 20 deferred images, prioritized hero, reduced scroll work, 
 - [ ] **Phase 6 gate** — Production smoke tests and the 24-hour review pass. Reconcile saved leads and notification outcomes. Record the deployed revision, release URL, owner and review time. The public waitlist is now live.
 
 ## Phase 7 — Demand reporting and growth
+
+The dedicated /waitlist shares the existing registration API. Admin UI remains in the separate apps repository.
 
 Local progress — npm run leads -- demand counts active customer registrations by area and first signup placement. These are unverified submissions. Confirmed email ownership, campaign reporting and hosted access controls remain outstanding.
 

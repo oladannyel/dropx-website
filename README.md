@@ -1,12 +1,14 @@
 # DropX website
 
+**Server deployment** — Start with [JB’s handoff](HANDOFF.md). The registration service requires the Node process and persistent disk.
+
 Run `npm run preview` and open http://127.0.0.1:4173 to test database-backed registration. Use synthetic contacts only. Run `npm run leads` to inspect the queue. The [registration guide](database/README.md) explains data handling and remaining launch requirements.
 
 Opening index.html directly still prepares email drafts. The preview does not send email.
 
 ## Run locally
 
-Use Node 25.8.1, npm 11.11.0 and Chrome. Run `npm ci --ignore-scripts` and `npm run verify`. Open `index.html` to preview the result. Only publish the contents of `dist/` after release approval.
+Use Node 25.8.1, npm 11.11.0 and Chrome. Run `npm ci --ignore-scripts` and `npm run verify`. Open `index.html` to preview the result. The standalone files are for design review only.
 
 Edit the sections in `src/components`, form templates in `scripts/forms.mjs`, styles in `src/site.css` and settings in `src/config/site.mjs`. Run `npm run build` to regenerate both HTML files. The original page is preserved in Phase 1 commit 496225e. Leave LAUNCH_MODE unset or set it to prelaunch.
 

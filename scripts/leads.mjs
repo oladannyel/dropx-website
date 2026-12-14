@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { openStore, optOut, erase } from "../src/server/store.mjs";
-const file = ".local/registrations.sqlite";
+const file = process.env.DATABASE_PATH || ".local/registrations.sqlite";
 if (!existsSync(file)) throw Error("Run npm run preview first.");
 const db = openStore(file);
 const [command = "summary", argument] = process.argv.slice(2);
@@ -9,7 +9,7 @@ try {
     console.table(
       db
         .prepare(
-          "SELECT lower(trim(json_extract(details,'$.area'))) AS area, count(*) AS registrations, sum(source='top') AS hero, sum(source='bottom') AS footer FROM leads WHERE kind='customer' AND opted_out_at IS NULL GROUP BY area ORDER BY registrations DESC, area",
+          "SELECT lower(trim(json_extract(details,'$.area'))) AS area, count(*) AS registrations, sum(source='top') AS hero, sum(source='bottom') AS footer, sum(source='waitlist') AS waitlist FROM leads WHERE kind='customer' AND opted_out_at IS NULL GROUP BY area ORDER BY registrations DESC, area",
         )
         .all(),
     );

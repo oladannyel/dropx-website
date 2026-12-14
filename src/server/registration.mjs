@@ -24,7 +24,9 @@ export function validate(data) {
   )
     return null;
   if (
-    kind === "customer" ? !["top", "bottom"].includes(source) : source !== kind
+    kind === "customer"
+      ? !["top", "bottom", "waitlist"].includes(source)
+      : source !== kind
   )
     return null;
   const required = fields[/** @type {keyof typeof fields} */ (kind)];

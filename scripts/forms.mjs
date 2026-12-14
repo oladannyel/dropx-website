@@ -80,6 +80,7 @@ function form(kind, id) {
  <noscript>Email <a href="mailto:${address}">${address}</a> to reach us.</noscript></form>`;
 }
 const dialogs = /** @type {const} */ (["merchant", "rider", "business"]);
+export const campaignForm = form("customer", "waitlist");
 export const forms = {
   topForm: form("customer", "top"),
   bottomForm: form("customer", "bottom"),

@@ -96,7 +96,7 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
       delete status.dataset.state;
     }
   }
-  function showResult(saved = false) {
+  function showResult(saved = false, areaName = "") {
     if (!(form instanceof HTMLFormElement)) return;
     if (!(status instanceof HTMLElement)) return;
     const local = form.dataset.local === "true";
@@ -110,7 +110,7 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
     message.textContent = saved
       ? local
         ? "Local test complete. No email sent."
-        : "We’ll email you when we launch in your area."
+        : "We’ll email you when we launch in " + (areaName || "your area") + "."
       : "Send the draft to request updates. If it didn’t open, email " +
         form.dataset.address +
         ".";
@@ -223,7 +223,7 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
         throw new Error("Unconfirmed");
       requestId = "";
       form.reset();
-      if (form.dataset.kind === "customer") showResult(true);
+      if (form.dataset.kind === "customer") showResult(true, payload.area);
       else
         status.textContent =
           form.dataset.local === "true"
