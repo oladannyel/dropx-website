@@ -1,0 +1,113 @@
+.contact-header {
+  border-bottom: 1px solid #020b1c1a;
+}
+.contact-hero {
+  background: var(--sky);
+  padding: clamp(34px, 5.4vw, 84px) var(--pad);
+}
+.contact-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  max-width: 1320px;
+  margin-inline: auto;
+}
+.contact-intro h1 {
+  font-size: clamp(3rem, 7vw, 7rem);
+  letter-spacing: -0.06em;
+  text-wrap: initial;
+}
+.contact-intro p {
+  margin-top: 18px;
+  max-width: 32ch;
+  line-height: 1.45;
+  font-size: clamp(1rem, 1.55vw, 1.25rem);
+}
+.contact-phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+.contact-phone {
+  display: grid;
+  gap: 4px;
+  background: white;
+  border: 2px solid var(--n);
+  border-radius: 14px;
+  box-shadow: 0 4px var(--n);
+  padding: 14px 16px;
+  text-decoration: none;
+}
+.contact-phone:hover {
+  background: #fff2e7;
+}
+.contact-phone span {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.contact-phone strong {
+  font-size: clamp(1rem, 1.85vw, 1.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.contact-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 22px;
+  border: 2px solid var(--n);
+  box-shadow: 0 6px var(--n);
+}
+.contact-email {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  max-width: calc(1320px + 2 * var(--pad));
+  margin-inline: auto;
+  padding: clamp(36px, 5vw, 72px) var(--pad);
+}
+.contact-email h2 {
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  text-wrap: initial;
+}
+.contact-email-method {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.contact-email-method h3 {
+  font-size: 1.15rem;
+}
+.contact-email-method p {
+  font-size: 0.95rem;
+  color: var(--ink2);
+  margin: 6px 0 9px;
+}
+.contact-email-method a {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--o);
+}
+.contact-email-method a:hover {
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 760px) {
+  .contact-hero-inner,
+  .contact-email {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-image {
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (max-width: 360px) {
+  .contact-phones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

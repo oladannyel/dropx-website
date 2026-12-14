@@ -406,18 +406,105 @@ footer {
   line-height: 0.92;
 }
 .base {
+  max-width: 1320px;
+  margin-inline: auto;
+  font-size: 0.94rem;
+}
+.end + .base {
+  margin-top: clamp(48px, 7vw, 96px);
+  padding-top: clamp(28px, 4vw, 50px);
+  border-top: 1px solid #ffffff2e;
+}
+.standalone-footer {
+  padding-top: clamp(32px, 4.5vw, 60px);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.85fr 1fr;
+  gap: 24px clamp(24px, 6vw, 88px);
+}
+.footer-brand .logo {
+  width: fit-content;
+}
+.footer-brand .mark path:nth-child(4) {
+  fill: #2a3a5c;
+}
+.footer-brand p {
+  color: #d4dce7;
+  margin-top: 8px;
+}
+.footer-nav,
+.footer-contact {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 5px;
+  font-weight: 400;
+  min-width: 0;
+}
+.footer-heading {
+  font-size: 1.06rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.footer-contact dl {
+  display: grid;
+  gap: 4px;
+}
+.footer-contact dl div {
+  display: grid;
+  grid-template-columns: 3.7rem 1fr;
+  gap: 4px;
+}
+.footer-contact dt {
+  color: #d4dce7;
+}
+.footer-contact dd a {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.footer-bottom {
+  border-top: 1px solid #ffffff2e;
+  margin-top: clamp(22px, 3.5vw, 42px);
+  padding-top: 16px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
+  gap: 8px 24px;
   justify-content: space-between;
   align-items: center;
-  margin-top: clamp(64px, 8vw, 120px);
+  color: #d4dce7;
+  font-size: 0.87rem;
+}
+.footer-bottom nav {
+  gap: 16px;
+  font-size: inherit;
+  font-weight: 400;
 }
 footer .join p {
   color: #d4dce7;
 }
 .base a {
-  padding: 10px 0;
+  padding: 0;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.base a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 680px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 390px) {
+  .footer-contact dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
 }
 @media (max-width: 860px) {
   .sub,
@@ -1200,20 +1287,11 @@ section h2 {
   height: auto;
   left: 22%;
 }
-footer {
-  padding: 28px var(--pad) 20px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 24px;
-  font-size: 0.95rem;
+.waitlist-footer {
   background:
     repeating-linear-gradient(90deg, #fff 0 38px, transparent 38px 74px) 0
       9px /100% 2px no-repeat,
     var(--n);
-}
-footer span {
-  margin-right: auto;
 }
 @media (max-width: 820px) {
   main {
@@ -1250,11 +1328,6 @@ footer span {
   }
   .join fieldset {
     gap: 10px;
-  }
-  footer {
-    font-size: 0.82rem;
-    gap: 12px;
-    flex-wrap: wrap;
   }
   header {
     padding: 16px var(--pad);
@@ -1301,7 +1374,37 @@ footer span {
 </svg>
 <img src="images/rider-cut.png" width="440" height="401" alt="">
 </div></main>
-<footer><span>© DropX · Lagos, Nigeria</span><a href="contact.html">Contact us</a><a href="tel:+2347072700000">Main 0707 270 0000</a><a href="tel:+2347079140000">Orders 0707 914 0000</a><a href="terms.html">Terms</a></footer>
+<footer class="standalone-footer waitlist-footer"><div class="base">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="index.html" aria-label="DropX home"><svg class="mark" viewBox="0 0 112 112" aria-hidden="true"><path fill="#FF6B00" d="M10 47.5 36 41v6zM4 61.5 36 55v6zM12 75.5 36 69v6z"/><path fill="#FF9A4D" d="M64 14l36 20-36 20-36-20z"/><path fill="#FF6B00" d="M64 54l36-20v44L64 98z"/><path fill="#020B1C" d="M28 34l36 20v44L28 78z"/><path fill="#020B1C" d="M68.32 69.2 82 61.6v-8.8l13.68 5.6L82 79.2v-8.8l-13.68 7.6z"/></svg><span class="word">Drop<span>X</span></span></a>
+      <p>Lagos, Nigeria</p>
+    </div>
+    <nav class="footer-nav" aria-label="Explore DropX">
+      <p class="footer-heading">Explore</p>
+      <a href="waitlist.html">Waitlist</a>
+      <a href="index.html#sell">Sell with DropX</a>
+      <a href="index.html#ride">Ride with DropX</a>
+      <a href="index.html#faq">FAQs</a>
+    </nav>
+    <div class="footer-contact">
+      <p class="footer-heading"><a href="contact.html">Contact us</a></p>
+      <dl>
+        <div><dt>Main</dt><dd><a href="tel:+2347072700000">0707 270 0000</a></dd></div>
+        <div><dt>Orders</dt><dd><a href="tel:+2347079140000">0707 914 0000</a></dd></div>
+      </dl>
+      <a href="mailto:hello@dropx.africa">hello@dropx.africa</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 DropX</span>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</div>
+</footer>
 <datalist id="areas"><option value="Agege"></option><option value="Ajah"></option><option value="Apapa"></option><option value="Gbagada"></option><option value="Ikeja"></option><option value="Ikorodu"></option><option value="Ikoyi"></option><option value="Ilupeju"></option><option value="Isolo"></option><option value="Lekki"></option><option value="Magodo"></option><option value="Maryland"></option><option value="Mushin"></option><option value="Ogudu"></option><option value="Ojota"></option><option value="Oshodi"></option><option value="Surulere"></option><option value="Victoria Island"></option><option value="Yaba"></option><option value="Other"></option></datalist>
 <script>﻿const toggle = document.getElementById("menu");
 const links = document.getElementById("links");

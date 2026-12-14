@@ -9,6 +9,11 @@ const sections =
   "head header hero staples food delivery fleet merchants riders faq footer end".split(
     " ",
   );
+const headerLogo = read("components/header.html")
+  .split("<nav")[0]
+  .replace("<header>", "");
+const logo = headerLogo.replace("#main", "index.html");
+const ring = read("components/hero.html").match(/<svg.*?<\/svg>/)?.[0] ?? "";
 const preview = renderPages();
 const release = renderPages(
   process.env.APP_ENV === "staging" ? undefined : process.env.PUBLIC_ORIGIN,
@@ -28,15 +33,32 @@ const values = new Map(
     motion: read("motion.js"),
   }),
 );
-const html = sections
-  .map((name) => read("components/" + name + ".html"))
-  .join("\n")
-  .replace(/<img (?=[^>]*src="images\/(?!hero\.jpg))/g, '<img loading="lazy" ')
-  .replace(/\{\{(\w+)\}\}/g, (_, key) => {
-    const value = values.get(key);
-    if (!value) throw Error("Missing template value " + key);
+/** @param {string} template @param {Map<string, string>} data */
+function fill(template, data) {
+  return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+    const value = data.get(key);
+    if (value === undefined) throw Error("Missing template value " + key);
     return value;
   });
+}
+const footerLinks = read("components/footer-links.html");
+const interiorFooter = fill(
+  footerLinks,
+  new Map([...values, ["footerLogo", logo], ["homePrefix", "index.html"]]),
+);
+const homeFooter = fill(
+  footerLinks,
+  new Map([
+    ...values,
+    ["footerLogo", headerLogo.replace("DropX home", "Back to top")],
+    ["homePrefix", ""],
+  ]),
+);
+const home = sections
+  .map((name) => read("components/" + name + ".html"))
+  .join("\n")
+  .replace(/<img (?=[^>]*src="images\/(?!hero\.jpg))/g, '<img loading="lazy" ');
+const html = fill(home, new Map([...values, ["footerLinks", homeFooter]]));
 mkdirSync("dist", { recursive: true });
 writeFileSync(
   "dist/index.html",
@@ -49,11 +71,6 @@ writeFileSync("dist/sitemap.xml", release.sitemap);
 writeFileSync("index.html", html);
 cpSync("images", "dist/images", { recursive: true });
 
-const logo = read("components/header.html")
-  .split("<nav")[0]
-  .replace("<header>", "")
-  .replace("#main", "index.html");
-const ring = read("components/hero.html").match(/<svg.*?<\/svg>/)?.[0];
 const areas = forms.dialogs.split("<dialog")[0];
 const campaignHead = read("components/head.html")
   .replace(
@@ -70,6 +87,7 @@ function campaign(pages) {
       metadata: pages.campaignMeta,
       logo,
       ring,
+      footerLinks: interiorFooter,
       areas,
       css: read("site.css") + read("waitlist.css"),
       signup: campaignForm,
@@ -82,14 +100,38 @@ function campaign(pages) {
         : "",
     }),
   ]);
-  return (campaignHead + read("components/waitlist.html")).replace(
-    /\{\{(\w+)\}\}/g,
-    (_, key) => {
-      const value = data.get(key);
-      if (value === undefined) throw Error(key);
-      return value;
-    },
-  );
+  return fill(campaignHead + read("components/waitlist.html"), data);
 }
 writeFileSync("waitlist.html", campaign(preview));
 writeFileSync("dist/waitlist.html", campaign(release));
+
+const contactHead = read("components/head.html")
+  .split("</head>")[0]
+  .replace(/<title>.*?<\/title>/, "<title>Contact DropX</title>")
+  .replace("DropX | Chop well. Pay less.", "Contact DropX")
+  .replace(
+    /(<meta (?:name="description"|property="og:description") content=")[^"]*/g,
+    "$1Call or email DropX for orders, general enquiries or business deliveries.",
+  );
+const contactTemplate =
+  contactHead +
+  '</head><body><a class="skip" href="#main">Skip to content</a>\n' +
+  read("components/contact.html");
+/** @param {string} metadata */
+function contactPage(metadata) {
+  return fill(
+    contactTemplate,
+    new Map([
+      ...values,
+      ...Object.entries({
+        metadata,
+        logo: logo.replace('class="logo"', 'class="logo home"'),
+        ring,
+        footerLinks: interiorFooter,
+        css: read("site.css") + read("contact.css"),
+      }),
+    ]),
+  );
+}
+writeFileSync("contact.html", contactPage(preview.contactMeta));
+writeFileSync("dist/contact.html", contactPage(release.contactMeta));
