@@ -2,7 +2,7 @@
 
 **Goal** — Help Lagos customers, merchants, riders and businesses register interest before launch. Measure demand by area and make every successful submission available to the team.
 
-**Current status** — Local Git records confirm pushes for Phase 1 (7c053b9), Phase 2 (d59e3b1) and Phase 3 (5d67f55). Remote CI remains unverified. Phase 3 supports local SQLite registration with synthetic data. The standalone HTML still uses email drafts. No production collection or delivery is enabled.
+**Current status** — Local Git records confirm pushes for Phase 1 (7c053b9), Phase 2 (d59e3b1), Phase 3 (5d67f55) and Phase 4 (e8c3efe). Remote CI remains unverified. Phase 3 supports local SQLite registration with synthetic data. The standalone HTML still uses email drafts. No production collection or delivery is enabled.
 
 **Scope** — Preserve the visual identity, food photography, Lagos voice and “Chop well. Pay less.” Keep ordering, payments, live tracking, document verification and app downloads outside the pre-launch release. Phases 1–6 cover the public waitlist. Phases 7–8 follow separately.
 
@@ -145,6 +145,8 @@ Local progress — Chrome and axe-core cover desktop, mobile, menu, customer val
 - [ ] **Phase 4 gate** — Demonstrate a blocked bad PR, passing preview, approved staging candidate and successful rollback drill. Attach workflow runs and recovery timing.
 
 ## Phase 5 — Release readiness
+
+Local checkpoint — 20 deferred images, prioritized hero, reduced scroll work, preview indexing controls, production metadata generator, contact and error pages, privacy and terms drafts. Local mobile transfer ranged from 256 to 449 KB across two runs with external fonts blocked. Public domain, mailboxes, policy review, live sharing previews, performance audit, real devices, hosting and monitoring remain open.
 
 - [ ] **5.1 Optimize assets.** Generate responsive images, prioritize the hero, lazy-load distant images, reserve dimensions, optimize the rider cutout and self-host licensed fonts. Remove unused assets and avoid redundant scroll work. Check the performance budgets.
 - [ ] **5.2 Complete accessibility QA.** Run the full browser and device matrix. Check form labels, touch targets, zoom, focus, error announcements, menu behaviour, FAQ, horizontal shop scrolling and reduced motion. Record device, browser and result.

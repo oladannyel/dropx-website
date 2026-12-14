@@ -8,16 +8,18 @@ const browser = await chromium.launch({
 });
 mkdirSync("test-results", { recursive: true });
 try {
-  assert.equal(
-    readFileSync("dist/index.html", "utf8"),
-    readFileSync("index.html", "utf8"),
-  );
+  if (!process.env.PUBLIC_ORIGIN)
+    assert.equal(
+      readFileSync("dist/index.html", "utf8"),
+      readFileSync("index.html", "utf8"),
+    );
   const page = await browser.newPage({ reducedMotion: "reduce" });
   await page.route("https://**/*", (r) => r.abort());
   const errors = /** @type {string[]} */ ([]);
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(pathToFileURL("dist/index.html").href);
   await page.evaluate(async () => {
+    for (const image of document.images) image.loading = "eager";
     await document.fonts.ready;
     await Promise.all(Array.from(document.images, (i) => i.decode()));
   });

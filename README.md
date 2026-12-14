@@ -27,3 +27,9 @@ Run npm run test:release to inventory dist and exercise a local backup and recov
 The workflow keeps test reports and successful static previews for seven days. Inspect the checks and preview artifacts for the same revision. Verify the revision and file digests before promotion. The preview contains the static email fallback. No workflow deploys to a public host.
 
 For a failed staged frontend release, pause promotion, retain the failing revision and diagnostics, and restore the previous compatible static artifact. Keep the current registration store. Check all forms and reconcile submissions received during recovery before resuming. Restore backups only into an isolated database for verification. Record revision IDs, timestamps and recovery evidence in the master plan.
+
+## Phase 5 preview and release settings
+
+Default builds block indexing. Configure PUBLIC_ORIGIN only for an approved production build using the exact HTTPS origin without a trailing slash. This sets canonical URLs, organization and sharing metadata, robots rules and sitemap entries in dist. The root HTML files remain previews. Configure the web host to serve 404.html with HTTP 404 status. Indexing directives do not limit access to private previews.
+
+The privacy and terms drafts need owner review before publication. Verify both mailboxes and update the notice when switching to hosted registration. Run npm run test:readiness after building for a local mobile transfer budget, compressed script size and page navigation. These checks exclude external fonts and do not replace Lighthouse or real-device testing.

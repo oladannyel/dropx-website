@@ -12,6 +12,12 @@ export function manifest(root) {
   );
   const wanted = new Set([
     "index.html",
+    "privacy.html",
+    "terms.html",
+    "contact.html",
+    "404.html",
+    "robots.txt",
+    "sitemap.xml",
     ...[...html.matchAll(/src="(images\/[a-z-]+\.(?:jpg|png))"/g)].map(
       (m) => m[1],
     ),

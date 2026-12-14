@@ -51,6 +51,17 @@ export function previewServer(db, limit = 30) {
       }
       return;
     }
+    if (req.method === "GET" && path !== "/api/register") {
+      const found = ["/privacy.html", "/terms.html", "/contact.html"].includes(
+        path,
+      );
+      res.writeHead(found ? 200 : 404, {
+        "Content-Type": "text/html; charset=utf-8",
+        "X-Robots-Tag": "noindex",
+      });
+      res.end(readFileSync(found ? "dist" + path : "dist/404.html"));
+      return;
+    }
     if (path !== "/api/register") return reply(404);
     if (req.method !== "POST") return reply(405);
     if (req.headers.origin !== "http://" + host) return reply(403);
