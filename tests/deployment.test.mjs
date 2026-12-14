@@ -82,6 +82,10 @@ test("proxy contract and staging sink", async (t) => {
       req.end(JSON.stringify(payload));
     });
   }
+  const campaign = await hit("/waitlist");
+  assert.equal(campaign.code, 200);
+  assert.equal(campaign.text.match(/data-endpoint="/g)?.length, 1);
+  assert.doesNotMatch(campaign.text, /wa\.me|Opens your email app/);
   const home = await hit("/?utm_source=demo");
   assert.equal(home.code, 200);
   assert.equal(home.robots, "noindex");

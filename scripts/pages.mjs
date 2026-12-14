@@ -44,7 +44,7 @@ export function renderPages(address = "") {
     throw Error(
       "PUBLIC_ORIGIN must be a lowercase HTTPS origin without a trailing slash",
     );
-  const urls = ["", "privacy.html", "terms.html", "contact.html"];
+  const urls = ["", "waitlist", "privacy.html", "terms.html", "contact.html"];
   const hidden = '<meta name="robots" content="noindex,nofollow">';
   /** @param {string} path */
   const meta = (path) =>
@@ -64,6 +64,13 @@ export function renderPages(address = "") {
     : "";
   return {
     files,
+    campaignURL: address ? address + "/waitlist" : "",
+    campaignMeta:
+      meta("waitlist") +
+      social.replace(
+        'property="og:url" content="' + address + "/",
+        'property="og:url" content="' + address + "/waitlist",
+      ),
     metadata: meta("") + social,
     robots: address
       ? "User-agent: *\nAllow: /\nSitemap: " + address + "/sitemap.xml\n"

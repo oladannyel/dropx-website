@@ -166,6 +166,8 @@ Local checkpoint — 20 deferred images, prioritized hero, reduced scroll work, 
 
 ## Phase 7 — Demand reporting and growth
 
+The dedicated /waitlist shares the existing registration API. Admin UI remains in the separate apps repository.
+
 Local progress — npm run leads -- demand counts active customer registrations by area and first signup placement. These are unverified submissions. Confirmed email ownership, campaign reporting and hosted access controls remain outstanding.
 
 - [ ] **7.1 Build restricted reporting.** Show unique signups by area, audience, date and campaign. Track merchant category, rider vehicle type, funnel completion and delivery failures. Distinguish submitted, verified and opted-out contacts. Count verification only after a recorded verification event.

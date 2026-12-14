@@ -4,9 +4,13 @@
 
 ## What ships
 
-One Node process serves the pages, validates submissions, writes registrations and notification jobs atomically, and delivers queued email through Resend. Both customer forms share a waitlist. Customers receive a confirmation only. Merchant and business requests queue a confirmation plus an internal alert. Riders supply a phone number and trigger a staff alert only. The alert identifies the record without disclosing contact details. A success screen acknowledges receipt. It does not verify email ownership or guarantee mail delivery.
+One Node process serves the pages, validates submissions, writes registrations and notification jobs atomically, and delivers queued email through Resend. All three customer forms share a waitlist. Customers receive a confirmation only. Merchant and business requests queue a confirmation plus an internal alert. Riders supply a phone number and trigger a staff alert only. The alert identifies the record without disclosing contact details. A success screen acknowledges receipt. It does not verify email ownership or guarantee mail delivery.
 
 **Run the Node service.** Publishing dist or opening index.html directly uses email drafts. Do not serve the repository as a static directory. The local preview on port 4173 is for synthetic tests only.
+
+## Branded waitlist
+
+Share /waitlist for campaigns. The WhatsApp link appears on the production build and shares only the public URL. Source tracking preserves the first placement. Back up the database before the first start. Migration 002 upgrades existing SQLite files automatically. Use npm run leads -- demand with DATABASE_PATH set to reconcile counts. The existing application dashboard remains separate.
 
 ## Deployment assumptions
 
@@ -33,7 +37,7 @@ node --env-file=/etc/dropx/site.env scripts/start.mjs
 ## Acceptance checklist
 
 - [ ] Root returns 200 through TLS, /healthz returns ok, and a missing URL returns 404. Staging remains private and noindex. No email-draft instructions appear in the hosted forms.
-- [ ] Enter the same test email in the hero and footer. Confirm one lead and one confirmation. Submit a merchant, rider and business enquiry. A fresh database now contains four leads and six jobs. Verify delivery to the test inbox only and confirm that replies reach the approved team.
+- [ ] Enter the same test email on /waitlist, in the hero and in the footer. Confirm one lead and one confirmation. Submit a merchant, rider and business enquiry. A fresh database now contains four leads and six jobs. Verify delivery to the test inbox only and confirm that replies reach the approved team.
 - [ ] Check invalid inputs, keyboard navigation, a mobile device and browser back. Confirm no registration or database file is readable through HTTP.
 - [ ] Restart the service. Verify the same four leads. Test a provider outage on staging, then restore credentials and verify queued mail retries. After four failed attempts, inspect failed jobs and reconcile actual delivery before any manual resend.
 - [ ] Take a consistent SQLite backup, restore it separately, run integrity_check and reconcile counts. Record recovery time and backup ownership. Confirm the retention schedule, privacy and terms copy, merchant permissions, and named leads owners with the business.

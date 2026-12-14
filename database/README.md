@@ -8,12 +8,12 @@ POST /api/register accepts a same-origin JSON object up to 8 KiB with a UUID Ide
 
 | Kind | Source | Required input | Uniqueness |
 |---|---|---|---|
-| customer | top or bottom | area, email | normalized email |
+| customer | top, bottom or waitlist | area, email | normalized email |
 | merchant | merchant | company, category, area, name, phone, email | normalized email |
 | rider | rider | name, phone, area, vehicle, ownership | normalized phone |
 | business | business | company, name, email, needs | request key only |
 
-The API stores the purpose version, timestamp, source and normalized fields. Email is lowercased. Nigerian national phone numbers are normalized to +234. The two customer forms share one signup. Repeated business enquiries with distinct keys remain separate. New and existing registrations return the same 202 acknowledgement. An API acknowledgement confirms local storage or an existing signup. Email delivery is independent.
+The API stores the purpose version, timestamp, source and normalized fields. Email is lowercased. Nigerian national phone numbers are normalized to +234. The three customer forms share one signup. Repeated business enquiries with distinct keys remain separate. New and existing registrations return the same 202 acknowledgement. An API acknowledgement confirms local storage or an existing signup. Email delivery is independent.
 
 ## Local operations
 

@@ -1135,7 +1135,7 @@ footer .join .benefit {
  <p class="hint">Opens your email app. Send the draft to request launch updates.</p>
  <p role="status" aria-live="polite" tabindex="-1"></p>
  <a class="privacy" href="privacy.html">How we use your details</a>
- <noscript>Email <a href="mailto:hello@dropx.africa">hello@dropx.africa</a> to reach us.</noscript></form></div><div class="base"><a class="logo" href="#main" aria-label="Back to top"><svg class="mark" viewBox="0 0 112 112" aria-hidden="true"><path fill="#FF6B00" d="M10 47.5 36 41v6zM4 61.5 36 55v6zM12 75.5 36 69v6z"/><path fill="#FF9A4D" d="M64 14l36 20-36 20-36-20z"/><path fill="#FF6B00" d="M64 54l36-20v44L64 98z"/><path fill="#2A3A5C" d="M28 34l36 20v44L28 78z"/><path fill="#020B1C" d="M68.32 69.2 82 61.6v-8.8l13.68 5.6L82 79.2v-8.8l-13.68 7.6z"/></svg><span class="word">Drop<span>X</span></span></a><a href="#sell">Sell</a><a href="#ride">Ride</a><a href="#faq">FAQs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a><span>Lagos, Nigeria</span><a href="mailto:hello@dropx.africa">hello@dropx.africa</a><span>© 2026 DropX</span></div></footer>
+ <noscript>Email <a href="mailto:hello@dropx.africa">hello@dropx.africa</a> to reach us.</noscript></form></div><div class="base"><a class="logo" href="#main" aria-label="Back to top"><svg class="mark" viewBox="0 0 112 112" aria-hidden="true"><path fill="#FF6B00" d="M10 47.5 36 41v6zM4 61.5 36 55v6zM12 75.5 36 69v6z"/><path fill="#FF9A4D" d="M64 14l36 20-36 20-36-20z"/><path fill="#FF6B00" d="M64 54l36-20v44L64 98z"/><path fill="#2A3A5C" d="M28 34l36 20v44L28 78z"/><path fill="#020B1C" d="M68.32 69.2 82 61.6v-8.8l13.68 5.6L82 79.2v-8.8l-13.68 7.6z"/></svg><span class="word">Drop<span>X</span></span></a><a href="#sell">Sell</a><a href="#ride">Ride</a><a href="waitlist.html">Waitlist</a><a href="#faq">FAQs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a><span>Lagos, Nigeria</span><a href="mailto:hello@dropx.africa">hello@dropx.africa</a><span>© 2026 DropX</span></div></footer>
 
 <datalist id="areas"><option value="Agege"></option><option value="Ajah"></option><option value="Apapa"></option><option value="Gbagada"></option><option value="Ikeja"></option><option value="Ikorodu"></option><option value="Ikoyi"></option><option value="Ilupeju"></option><option value="Isolo"></option><option value="Lekki"></option><option value="Magodo"></option><option value="Maryland"></option><option value="Mushin"></option><option value="Ogudu"></option><option value="Ojota"></option><option value="Oshodi"></option><option value="Surulere"></option><option value="Victoria Island"></option><option value="Yaba"></option><option value="Other"></option></datalist><dialog id="merchant" aria-labelledby="merchant-title">
 <button type="button" class="close" aria-label="Close">×</button>
@@ -1257,7 +1257,7 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
       delete status.dataset.state;
     }
   }
-  function showResult(saved = false) {
+  function showResult(saved = false, areaName = "") {
     if (!(form instanceof HTMLFormElement)) return;
     if (!(status instanceof HTMLElement)) return;
     const local = form.dataset.local === "true";
@@ -1271,7 +1271,7 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
     message.textContent = saved
       ? local
         ? "Local test complete. No email sent."
-        : "We’ll email you when we launch in your area."
+        : "We’ll email you when we launch in " + (areaName || "your area") + "."
       : "Send the draft to request updates. If it didn’t open, email " +
         form.dataset.address +
         ".";
@@ -1384,7 +1384,7 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
         throw new Error("Unconfirmed");
       requestId = "";
       form.reset();
-      if (form.dataset.kind === "customer") showResult(true);
+      if (form.dataset.kind === "customer") showResult(true, payload.area);
       else
         status.textContent =
           form.dataset.local === "true"

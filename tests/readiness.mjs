@@ -8,8 +8,13 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 const release = renderPages("https://dropx.example");
 assert.match(release.metadata, /og:image/);
+assert.equal(release.campaignURL, "https://dropx.example/waitlist");
+assert.match(
+  release.campaignMeta,
+  /og:url" content="https:\/\/dropx.example\/waitlist"/,
+);
 assert.match(release.metadata, /canonical/);
-assert.equal(release.sitemap.match(/<loc>/g)?.length, 4);
+assert.equal(release.sitemap.match(/<loc>/g)?.length, 5);
 assert.doesNotMatch(release.sitemap, /404/);
 assert.match(renderPages().metadata, /noindex/);
 assert.throws(() => renderPages("http://localhost"));

@@ -44,6 +44,11 @@ try {
     results.push(await audit(kind));
     await page.keyboard.press("Escape");
   }
+  await page.goto(pathToFileURL("dist/waitlist.html").href);
+  await page.addScriptTag({ content: axe.source });
+  results.push(await audit("mobile waitlist"));
+  await page.click("form button");
+  results.push(await audit("waitlist errors"));
   mkdirSync("test-results", { recursive: true });
   writeFileSync(
     "test-results/accessibility.json",

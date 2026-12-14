@@ -15,7 +15,14 @@ export function openStore(filename) {
         "utf8",
       ),
     );
-  if (db.prepare("PRAGMA user_version").get()?.user_version !== 1)
+  if (db.prepare("PRAGMA user_version").get()?.user_version === 1)
+    db.exec(
+      readFileSync(
+        new URL("../../database/migrations/002-placement.sql", import.meta.url),
+        "utf8",
+      ),
+    );
+  if (db.prepare("PRAGMA user_version").get()?.user_version !== 2)
     throw Error("Unknown schema");
   return db;
 }

@@ -9,7 +9,7 @@ try {
     console.table(
       db
         .prepare(
-          "SELECT lower(trim(json_extract(details,'$.area'))) AS area, count(*) AS registrations, sum(source='top') AS hero, sum(source='bottom') AS footer FROM leads WHERE kind='customer' AND opted_out_at IS NULL GROUP BY area ORDER BY registrations DESC, area",
+          "SELECT lower(trim(json_extract(details,'$.area'))) AS area, count(*) AS registrations, sum(source='top') AS hero, sum(source='bottom') AS footer, sum(source='waitlist') AS waitlist FROM leads WHERE kind='customer' AND opted_out_at IS NULL GROUP BY area ORDER BY registrations DESC, area",
         )
         .all(),
     );

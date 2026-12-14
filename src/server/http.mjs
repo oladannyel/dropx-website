@@ -6,37 +6,45 @@ import { register } from "./store.mjs";
 
 /** @param {import('node:sqlite').DatabaseSync} db @param {number} [limit] @param {Pick<ReturnType<typeof import("./deployment.mjs").settings>,"mode"|"origin">} [config] */
 export function previewServer(db, limit = 30, config) {
-  const local = readFileSync("dist/index.html", "utf8")
-    .replaceAll(
-      '<form class="join"',
-      '<form data-local="true" data-endpoint="/api/register" class="join"',
-    )
-    .replaceAll(
-      /<p class="hint">Opens your email app\.[^<]*<\/p>/g,
-      '<p class="hint">Local test only. Use sample details. No email will be sent.</p>',
-    )
-    .replaceAll(
-      "Get an email when DropX reaches your area.",
-      "Try the DropX waitlist.",
-    )
-    .replaceAll(
-      "<fieldset disabled>",
-      '<span hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></span><fieldset disabled>',
-    );
-  const html = config
-    ? local
-        .replaceAll('data-local="true" ', "")
-        .replaceAll(
-          "Try the DropX waitlist.",
-          "Get an email when DropX reaches your area.",
-        )
-        .replaceAll(
-          "Local test only. Use sample details. No email will be sent.",
-          config.mode === "staging"
-            ? "Staging only. Use sample details."
-            : "We’ll use your details to respond to your request.",
-        )
-    : local;
+  /** @param {string} file */
+  function connect(file) {
+    const local = readFileSync(file, "utf8")
+      .replaceAll(
+        '<form class="join"',
+        '<form data-local="true" data-endpoint="/api/register" class="join"',
+      )
+      .replaceAll(
+        /<p class="hint">Opens your email app\.[^<]*<\/p>/g,
+        '<p class="hint">Local test only. Use sample details. No email will be sent.</p>',
+      )
+      .replaceAll(
+        "Get an email when DropX reaches your area.",
+        "Try the DropX waitlist.",
+      )
+      .replaceAll(
+        "<fieldset disabled>",
+        '<span hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></span><fieldset disabled>',
+      );
+    const html = config
+      ? local
+          .replaceAll('data-local="true" ', "")
+          .replaceAll(
+            "Try the DropX waitlist.",
+            "Get an email when DropX reaches your area.",
+          )
+          .replaceAll(
+            "Local test only. Use sample details. No email will be sent.",
+            config.mode === "staging"
+              ? "Staging only. Use sample details."
+              : "We’ll use your details to respond to your request.",
+          )
+      : local;
+    return html;
+  }
+  const html = connect("dist/index.html");
+  const campaign = connect("dist/waitlist.html");
+  if (!campaign.includes('data-endpoint="/api/register"'))
+    throw Error("Waitlist form missing");
   if (html.match(/data-endpoint=/g)?.length !== 5)
     throw Error("Registration forms missing");
   if (
@@ -92,6 +100,19 @@ export function previewServer(db, limit = 30, config) {
           : "text/plain",
       });
       res.end(readFileSync("dist" + path));
+      return;
+    }
+    if (req.method === "GET" && path === "/waitlist/") {
+      res.writeHead(308, { Location: "/waitlist" });
+      res.end();
+      return;
+    }
+    if (
+      req.method === "GET" &&
+      ["/waitlist", "/waitlist.html"].includes(path)
+    ) {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end(campaign);
       return;
     }
     if (req.method === "GET" && ["/", "/index.html"].includes(path)) {

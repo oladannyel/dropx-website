@@ -12,6 +12,7 @@ export function manifest(root) {
   );
   const wanted = new Set([
     "index.html",
+    "waitlist.html",
     "privacy.html",
     "terms.html",
     "contact.html",

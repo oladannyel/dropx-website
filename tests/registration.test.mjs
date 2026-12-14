@@ -1,3 +1,5 @@
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -214,6 +216,11 @@ test("all five forms submit to real local storage through Chrome", async (t) => 
     await form.getByText(/Local test complete/).waitFor();
     if (kind !== "customer") await page.locator("dialog[open] .close").click();
   }
+  await page.goto(origin + "/waitlist?utm_source=test");
+  await page.fill("#waitlist-area", "Yaba");
+  await page.fill("#waitlist-email", "demo@example.com");
+  await page.click("form button");
+  await page.getByText(/Local test complete/).waitFor();
   assert.equal(count("leads"), 4);
   assert.equal(count("outbox"), 6);
   assert.equal(
@@ -226,4 +233,35 @@ test("all five forms submit to real local storage through Chrome", async (t) => 
     db.prepare("SELECT count(*) AS n FROM outbox WHERE state='sent'").get()?.n,
     1,
   );
+});
+
+test("v1 upgrade retains signups, outbox, foreign keys and first placement", () => {
+  const dir = mkdtempSync(join(tmpdir(), "dropx-upgrade-"));
+  const file = join(dir, "old.sqlite");
+  const old = new DatabaseSync(file);
+  old.exec(readFileSync("database/migrations/001-local.sql", "utf8"));
+  const entry = validate(customer);
+  assert.ok(entry);
+  register(old, entry, randomUUID());
+  old.close();
+  const db = openStore(file);
+  try {
+    const campaign = validate({ ...customer, source: "waitlist" });
+    assert.ok(campaign);
+    register(db, campaign, randomUUID());
+    assert.equal(db.prepare("select source from leads").get()?.source, "top");
+    assert.equal(db.prepare("select count(*) n from outbox").get()?.n, 1);
+    assert.deepEqual(db.prepare("pragma foreign_key_check").all(), []);
+    erase(db, 1);
+    assert.equal(db.prepare("select count(*) n from requests").get()?.n, 0);
+    register(db, campaign, randomUUID());
+    assert.equal(
+      db.prepare("select source from leads").get()?.source,
+      "waitlist",
+    );
+  } finally {
+    db.close();
+    unlinkSync(file);
+    rmdirSync(dir);
+  }
 });
