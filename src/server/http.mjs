@@ -1,0 +1,92 @@
+import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
+import { Buffer } from "node:buffer";
+import { validate } from "./registration.mjs";
+import { register } from "./store.mjs";
+
+/** @param {import('node:sqlite').DatabaseSync} db @param {number} [limit] */
+export function previewServer(db, limit = 30) {
+  const html = readFileSync("dist/index.html", "utf8")
+    .replaceAll(
+      '<form class="join"',
+      '<form data-local="true" data-endpoint="/api/register" class="join"',
+    )
+    .replaceAll(
+      /<p class="hint">Opens your email app\.[^<]*<\/p>/g,
+      '<p class="hint">Local test only. Use sample details. No email will be sent.</p>',
+    )
+    .replaceAll(
+      "<fieldset disabled>",
+      '<span hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></span><fieldset disabled>',
+    );
+  let start = Date.now(),
+    attempts = 0;
+  return createServer(async (req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Referrer-Policy", "no-referrer");
+    /** @param {number} code */
+    function reply(code) {
+      res.writeHead(code, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ accepted: code === 202 }));
+    }
+    const host = "127.0.0.1:" + req.socket.localPort;
+    if (req.headers.host !== host) return reply(403);
+    const path = req.url ?? "";
+    if (req.method === "GET" && ["/", "/index.html"].includes(path)) {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end(html);
+      return;
+    }
+    if (req.method === "GET" && /^\/images\/[a-z-]+\.(jpg|png)$/.test(path)) {
+      try {
+        const bytes = readFileSync("dist" + path);
+        res.writeHead(200, {
+          "Content-Type": path.endsWith(".png") ? "image/png" : "image/jpeg",
+        });
+        res.end(bytes);
+      } catch {
+        reply(404);
+      }
+      return;
+    }
+    if (path !== "/api/register") return reply(404);
+    if (req.method !== "POST") return reply(405);
+    if (req.headers.origin !== "http://" + host) return reply(403);
+    if (req.headers["content-type"]?.split(";")[0] !== "application/json")
+      return reply(415);
+    if (Date.now() - start >= 60000) {
+      attempts = 0;
+      start = Date.now();
+    }
+    if (++attempts > limit) {
+      res.setHeader("Retry-After", "60");
+      return reply(429);
+    }
+    const key = req.headers["idempotency-key"];
+    if (typeof key !== "string" || !/^[a-f0-9-]{36}$/i.test(key))
+      return reply(400);
+    let input;
+    try {
+      let size = 0;
+      const chunks = [];
+      for await (const chunk of req) {
+        size += chunk.length;
+        if (size > 8192) return reply(413);
+        chunks.push(chunk);
+      }
+      input = JSON.parse(Buffer.concat(chunks).toString());
+    } catch {
+      return reply(400);
+    }
+    if (input?.website) return reply(422);
+    const lead = validate(input);
+    if (!lead) return reply(422);
+    try {
+      return reply(register(db, lead, key) ? 202 : 409);
+    } catch {
+      return reply(503);
+    }
+  });
+}

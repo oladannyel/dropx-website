@@ -2,7 +2,7 @@
 
 **Goal** — Help Lagos customers, merchants, riders and businesses register interest before launch. Measure demand by area and make every successful submission available to the team.
 
-**Current status** — Phase 1 was pushed to the foundation branch at 7c053b9. Remote CI remains unverified. Phase 2 passed local checks. The five forms still require visitors to send an email draft. Persistent registration starts in Phase 3.
+**Current status** — Local Git records confirm pushes for Phase 1 (7c053b9) and Phase 2 (d59e3b1). Remote CI remains unverified. Phase 3 supports local SQLite registration with synthetic data. The standalone HTML still uses email drafts. No production collection or delivery is enabled.
 
 **Scope** — Preserve the visual identity, food photography, Lagos voice and “Chop well. Pay less.” Keep ordering, payments, live tracking, document verification and app downloads outside the pre-launch release. Phases 1–6 cover the public waitlist. Phases 7–8 follow separately.
 
@@ -116,6 +116,8 @@ Local checks — npm run verify passed with Chrome at 320, 360, 390, 430, 768, 8
 Use the same public acknowledgement for new and existing registrations. Keep launch notifications separate from optional promotional messages. Only promise communications the team can deliver.
 
 ## Phase 3 — Registration and data handling
+
+Local evidence — npm run verify passed on the Node preview. Chrome submitted all five forms against SQLite. Tests cover persistence after reopening, parallel signups, separate business enquiries, invalid requests, isolated reads, queue rollback, retry exhaustion, opt-out and deletion. Server coverage reached 97.45% lines, 91.45% branches and 100% functions. See [registration operations](database/README.md). Hosted storage, permissions, delivery and operational approvals are still open.
 
 - [ ] **3.1 Define the data contract.** Confirm the fields below with operations. Use email for customer launch updates by default. Document required fields, purpose, retention, permitted staff access and deletion steps before collecting real data.
 

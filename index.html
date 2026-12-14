@@ -1040,7 +1040,7 @@ body:has(dialog[open]) {
 <div id="links"><a href="#staples">Staples</a><a href="#food">Food</a><a href="#how">How it works</a><a href="#sell">Sell</a><a href="#ride">Ride</a><a href="#faq">FAQs</a></div>
 <a class="btn" href="#top-area">Join the waitlist</a></nav></header>
 
-<main id="main"><div class="hero"><p class="status">Coming soon to Lagos</p><h1>Chop well. Pay <span class="ring">less.<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M150 10C98-2 18 8 8 50c-8 38 62 50 122 44 54-6 78-30 64-58C184 16 148 6 104 12"/></svg></span></h1><div class="sub"><p>Meals and everyday staples from Lagos kitchens and stores, delivered to your gate.</p><form class="join" aria-label="Join the waitlist" data-kind="customer" data-address="hello@dropx.africa" method="post" novalidate>
+<main id="main"><div class="hero"><p class="status">Coming soon to Lagos</p><h1>Chop well. Pay <span class="ring">less.<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M150 10C98-2 18 8 8 50c-8 38 62 50 122 44 54-6 78-30 64-58C184 16 148 6 104 12"/></svg></span></h1><div class="sub"><p>Meals and everyday staples from Lagos kitchens and stores, delivered to your gate.</p><form class="join" aria-label="Join the waitlist" data-source="top" data-kind="customer" data-address="hello@dropx.africa" method="post" novalidate>
  <fieldset disabled><label for="top-area">Lagos area<input id="top-area" name="area" aria-describedby="top-area-error" required list="areas" maxlength="80" autocomplete="address-level2" placeholder="e.g. Yaba"><small id="top-area-error"></small></label><label for="top-email">Email address<input id="top-email" name="email" aria-describedby="top-email-error" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><small id="top-email-error"></small></label><button type="submit">Join the waitlist</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to request launch updates.</p>
  <p role="status" aria-live="polite"></p>
@@ -1061,7 +1061,7 @@ body:has(dialog[open]) {
 <details><summary>What can I order?</summary><p>We’re starting with meals and everyday staples from local kitchens and stores.</p></details>
 <details><summary>Do you deliver for businesses?</summary><p>We’re planning business deliveries. <button class="text-link" type="button" data-open="business">Contact our team</button> or email <a href="mailto:business@dropx.africa">business@dropx.africa</a>.</p></details>
 </div></div></section></main>
-<footer id="launch"><div class="end"><h2>Get launch <span class="ring">updates.<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M150 10C98-2 18 8 8 50c-8 38 62 50 122 44 54-6 78-30 64-58C184 16 148 6 104 12"/></svg></span></h2><form class="join" aria-label="Join the waitlist" data-kind="customer" data-address="hello@dropx.africa" method="post" novalidate>
+<footer id="launch"><div class="end"><h2>Get launch <span class="ring">updates.<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M150 10C98-2 18 8 8 50c-8 38 62 50 122 44 54-6 78-30 64-58C184 16 148 6 104 12"/></svg></span></h2><form class="join" aria-label="Join the waitlist" data-source="bottom" data-kind="customer" data-address="hello@dropx.africa" method="post" novalidate>
  <fieldset disabled><label for="bottom-area">Lagos area<input id="bottom-area" name="area" aria-describedby="bottom-area-error" required list="areas" maxlength="80" autocomplete="address-level2" placeholder="e.g. Yaba"><small id="bottom-area-error"></small></label><label for="bottom-email">Email address<input id="bottom-email" name="email" aria-describedby="bottom-email-error" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><small id="bottom-email-error"></small></label><button type="submit">Join the waitlist</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to request launch updates.</p>
  <p role="status" aria-live="polite"></p>
@@ -1069,19 +1069,19 @@ body:has(dialog[open]) {
 
 <datalist id="areas"><option value="Agege"></option><option value="Ajah"></option><option value="Apapa"></option><option value="Gbagada"></option><option value="Ikeja"></option><option value="Ikorodu"></option><option value="Ikoyi"></option><option value="Ilupeju"></option><option value="Isolo"></option><option value="Lekki"></option><option value="Magodo"></option><option value="Maryland"></option><option value="Mushin"></option><option value="Ogudu"></option><option value="Ojota"></option><option value="Oshodi"></option><option value="Surulere"></option><option value="Victoria Island"></option><option value="Yaba"></option><option value="Other"></option></datalist><dialog id="merchant" aria-labelledby="merchant-title">
 <button type="button" class="close" aria-label="Close">×</button>
-<h2 id="merchant-title">Become a partner</h2><form class="join" aria-label="Become a partner" data-kind="merchant" data-address="hello@dropx.africa" method="post" novalidate>
+<h2 id="merchant-title">Become a partner</h2><form class="join" aria-label="Become a partner" data-source="merchant" data-kind="merchant" data-address="hello@dropx.africa" method="post" novalidate>
  <fieldset disabled><label for="merchant-company">Business name<input id="merchant-company" name="company" aria-describedby="merchant-company-error" required autocomplete="organization" maxlength="100"><small id="merchant-company-error"></small></label><label for="merchant-category">Business type<select id="merchant-category" name="category" aria-describedby="merchant-category-error" required><option value="">Choose one</option><option>Restaurant</option><option>Grocery store</option><option>Supermarket</option><option>Other</option></select><small id="merchant-category-error"></small></label><label for="merchant-area">Lagos area<input id="merchant-area" name="area" aria-describedby="merchant-area-error" required list="areas" maxlength="80" autocomplete="address-level2" placeholder="e.g. Yaba"><small id="merchant-area-error"></small></label><label for="merchant-name">Full name<input id="merchant-name" name="name" aria-describedby="merchant-name-error" required autocomplete="name" maxlength="80"><small id="merchant-name-error"></small></label><label for="merchant-phone">Phone number<input id="merchant-phone" name="phone" aria-describedby="merchant-phone-error" required type="tel" autocomplete="tel" maxlength="22"><small id="merchant-phone-error"></small></label><label for="merchant-email">Email address<input id="merchant-email" name="email" aria-describedby="merchant-email-error" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><small id="merchant-email-error"></small></label><button type="submit">Become a partner</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to contact us.</p>
  <p role="status" aria-live="polite"></p>
  <noscript>Email <a href="mailto:hello@dropx.africa">hello@dropx.africa</a> to reach us.</noscript></form></dialog><dialog id="rider" aria-labelledby="rider-title">
 <button type="button" class="close" aria-label="Close">×</button>
-<h2 id="rider-title">Register to ride</h2><form class="join" aria-label="Register to ride" data-kind="rider" data-address="hello@dropx.africa" method="post" novalidate>
+<h2 id="rider-title">Register to ride</h2><form class="join" aria-label="Register to ride" data-source="rider" data-kind="rider" data-address="hello@dropx.africa" method="post" novalidate>
  <fieldset disabled><label for="rider-name">Full name<input id="rider-name" name="name" aria-describedby="rider-name-error" required autocomplete="name" maxlength="80"><small id="rider-name-error"></small></label><label for="rider-phone">Phone number<input id="rider-phone" name="phone" aria-describedby="rider-phone-error" required type="tel" autocomplete="tel" maxlength="22"><small id="rider-phone-error"></small></label><label for="rider-area">Lagos area<input id="rider-area" name="area" aria-describedby="rider-area-error" required list="areas" maxlength="80" autocomplete="address-level2" placeholder="e.g. Yaba"><small id="rider-area-error"></small></label><label for="rider-vehicle">Vehicle<select id="rider-vehicle" name="vehicle" aria-describedby="rider-vehicle-error" required><option value="">Choose one</option><option>Motorcycle</option><option>Car</option><option>Van</option></select><small id="rider-vehicle-error"></small></label><label for="rider-ownership">Do you own it?<select id="rider-ownership" name="ownership" aria-describedby="rider-ownership-error" required><option value="">Choose one</option><option>Yes</option><option>No</option></select><small id="rider-ownership-error"></small></label><button type="submit">Register to ride</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to contact us.</p>
  <p role="status" aria-live="polite"></p>
  <noscript>Email <a href="mailto:hello@dropx.africa">hello@dropx.africa</a> to reach us.</noscript></form></dialog><dialog id="business" aria-labelledby="business-title">
 <button type="button" class="close" aria-label="Close">×</button>
-<h2 id="business-title">Contact our team</h2><form class="join" aria-label="Contact our team" data-kind="business" data-address="business@dropx.africa" method="post" novalidate>
+<h2 id="business-title">Contact our team</h2><form class="join" aria-label="Contact our team" data-source="business" data-kind="business" data-address="business@dropx.africa" method="post" novalidate>
  <fieldset disabled><label for="business-company">Business name<input id="business-company" name="company" aria-describedby="business-company-error" required autocomplete="organization" maxlength="100"><small id="business-company-error"></small></label><label for="business-name">Full name<input id="business-name" name="name" aria-describedby="business-name-error" required autocomplete="name" maxlength="80"><small id="business-name-error"></small></label><label for="business-email">Email address<input id="business-email" name="email" aria-describedby="business-email-error" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><small id="business-email-error"></small></label><label for="business-needs">Delivery needs<input id="business-needs" name="needs" aria-describedby="business-needs-error" required maxlength="250" placeholder="What do you need to send?"><small id="business-needs-error"></small></label><button type="submit">Contact our team</button></fieldset>
  <p class="hint">Opens your email app. Send the draft to contact us.</p>
  <p role="status" aria-live="polite"></p>
@@ -1137,6 +1137,7 @@ document.querySelectorAll("dialog").forEach((dialog) => {
 /** @param {HTMLInputElement|HTMLSelectElement} input */
 function problem(input) {
   const value = input.value.trim();
+  if (input.name === "website") return "";
   if (!value) return "This field is required.";
   if (
     input.name === "email" &&
@@ -1166,6 +1167,7 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
     (input) =>
       input instanceof HTMLInputElement || input instanceof HTMLSelectElement,
   );
+  let requestId = "";
   group.disabled = false;
   for (const input of inputs) {
     input.addEventListener("input", () => {
@@ -1178,6 +1180,7 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
         input.placeholder = "Enter your area";
         input.focus();
       }
+      requestId = "";
       input.removeAttribute("aria-invalid");
       const error = document.getElementById(input.id + "-error");
       if (error) error.textContent = "";
@@ -1225,16 +1228,27 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
       return;
     }
     const payload = Object.fromEntries(
-      inputs.map((input) => [input.name, input.value.trim()]),
+      inputs
+        .filter((i) => i.name !== "website" || i.value)
+        .map((input) => [input.name, input.value.trim()]),
     );
+    requestId ||= crypto.randomUUID();
     group.disabled = true;
     submit.textContent = "Sending…";
     status.textContent = "Sending…";
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: form.dataset.kind, ...payload }),
+        signal: AbortSignal.timeout(12000),
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": requestId,
+        },
+        body: JSON.stringify({
+          kind: form.dataset.kind,
+          source: form.dataset.source,
+          ...payload,
+        }),
       });
       if (response.status === 429) {
         status.textContent = "Please wait a moment and try again.";
@@ -1242,11 +1256,14 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
       }
       if (!response.ok || (await response.json()).accepted !== true)
         throw new Error("Unconfirmed");
+      requestId = "";
       form.reset();
       status.textContent =
-        form.dataset.kind === "customer"
-          ? "Thanks! We’ll email you when we launch in your area."
-          : "Thanks! We’ve received your details.";
+        form.dataset.local === "true"
+          ? "Thanks! Local test complete. No email sent."
+          : form.dataset.kind === "customer"
+            ? "Thanks! We’ll email you when we launch in your area."
+            : "Thanks! We’ve received your details.";
     } catch {
       status.textContent = "We couldn’t save your details. Try again.";
     } finally {

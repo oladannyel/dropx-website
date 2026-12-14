@@ -13,3 +13,6 @@ DropX-Logo-Kit/
 DropX-Logo-Kit.zip
 image-prompts/
 index-*-*.html
+
+*.sqlite
+*.sqlite-*

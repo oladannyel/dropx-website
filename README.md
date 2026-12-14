@@ -1,6 +1,8 @@
 # DropX website
 
-Phase 2 is a pre-launch preview. Forms prepare email drafts. The visitor must send the email, and the site does not store registrations or claim they were saved.
+Run `npm run preview` and open http://127.0.0.1:4173 to test database-backed registration. Use synthetic contacts only. Run `npm run leads` to inspect the queue. The [registration guide](database/README.md) explains data handling and remaining launch requirements.
+
+Opening index.html directly still prepares email drafts. The preview does not send email.
 
 ## Run locally
 
@@ -10,7 +12,7 @@ Edit the sections in `src/components`, form templates in `scripts/forms.mjs`, st
 
 ## Quality checks
 
-The static Node build uses HTML partials, strict TypeScript checking of JavaScript, ESLint, Prettier, Node tests and Playwright Core. Astro and Vitest adoption remain open. Unit coverage currently measures launch configuration only.
+The static Node build uses HTML partials, strict TypeScript checking of JavaScript, ESLint, Prettier, Node tests and Playwright Core. Astro and Vitest adoption remain open. Coverage checks measure launch configuration and server modules separately.
 
 The browser tests intercept drafts, inject fixture responses into the test page only and exercise the five forms. Chrome captures nine layout widths in test-results with fallback fonts and reduced motion. Review screenshots for intentional changes. Cross-browser testing and a persistent visual regression baseline remain open.
 

@@ -49,6 +49,7 @@ document.querySelectorAll("dialog").forEach((dialog) => {
 /** @param {HTMLInputElement|HTMLSelectElement} input */
 function problem(input) {
   const value = input.value.trim();
+  if (input.name === "website") return "";
   if (!value) return "This field is required.";
   if (
     input.name === "email" &&
@@ -78,6 +79,7 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
     (input) =>
       input instanceof HTMLInputElement || input instanceof HTMLSelectElement,
   );
+  let requestId = "";
   group.disabled = false;
   for (const input of inputs) {
     input.addEventListener("input", () => {
@@ -90,6 +92,7 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
         input.placeholder = "Enter your area";
         input.focus();
       }
+      requestId = "";
       input.removeAttribute("aria-invalid");
       const error = document.getElementById(input.id + "-error");
       if (error) error.textContent = "";
@@ -137,16 +140,27 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
       return;
     }
     const payload = Object.fromEntries(
-      inputs.map((input) => [input.name, input.value.trim()]),
+      inputs
+        .filter((i) => i.name !== "website" || i.value)
+        .map((input) => [input.name, input.value.trim()]),
     );
+    requestId ||= crypto.randomUUID();
     group.disabled = true;
     submit.textContent = "Sending…";
     status.textContent = "Sending…";
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: form.dataset.kind, ...payload }),
+        signal: AbortSignal.timeout(12000),
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": requestId,
+        },
+        body: JSON.stringify({
+          kind: form.dataset.kind,
+          source: form.dataset.source,
+          ...payload,
+        }),
       });
       if (response.status === 429) {
         status.textContent = "Please wait a moment and try again.";
@@ -154,11 +168,14 @@ document.querySelectorAll("form[data-kind]").forEach((form) => {
       }
       if (!response.ok || (await response.json()).accepted !== true)
         throw new Error("Unconfirmed");
+      requestId = "";
       form.reset();
       status.textContent =
-        form.dataset.kind === "customer"
-          ? "Thanks! We’ll email you when we launch in your area."
-          : "Thanks! We’ve received your details.";
+        form.dataset.local === "true"
+          ? "Thanks! Local test complete. No email sent."
+          : form.dataset.kind === "customer"
+            ? "Thanks! We’ll email you when we launch in your area."
+            : "Thanks! We’ve received your details.";
     } catch {
       status.textContent = "We couldn’t save your details. Try again.";
     } finally {
